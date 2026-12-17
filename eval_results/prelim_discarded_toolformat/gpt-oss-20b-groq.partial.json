@@ -1,0 +1,140 @@
+{
+  "model": "gpt-oss-20b-groq",
+  "c": 5,
+  "n": 6,
+  "p_hat": 0.8333333333333334,
+  "wilson95": [
+    0.43649056343635395,
+    0.9699474141282697
+  ],
+  "by_category": {
+    "normal": {
+      "c": 5,
+      "n": 6,
+      "wilson95": [
+        0.8333333333333334,
+        0.43649056343635395,
+        0.9699474141282697
+      ]
+    }
+  },
+  "total_requests": 16,
+  "total_tokens": 22276,
+  "failures": [
+    {
+      "question_id": "q06",
+      "category": "normal",
+      "question": "מה דמי המשלוח הממוצעים להזמנה?",
+      "ok": false,
+      "failure_kind": "no_tool_call",
+      "answer": "אין מידע בנתוני Northwind לגבי עלות המשלוח – אין טבלה שמכילה את סכומי המשלוח.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 823
+    }
+  ],
+  "runs": [
+    {
+      "question_id": "q01",
+      "category": "normal",
+      "question": "כמה הזמנות יש בסך הכול במסד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מספר ההזמנות הכולל הוא 16,282.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4058
+    },
+    {
+      "question_id": "q02",
+      "category": "normal",
+      "question": "מי חמשת הלקוחות עם סך הרכישות הגבוה ביותר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "חמשת הלקוחות עם סך הרכישות הגבוה ביותר:\n\n| CustomerID | CompanyName                     | TotalPurchase |\n|------------|---------------------------------|---------------|\n| BSBEV      | B's Beverages                   | 6 154 115,34 |\n| HUNGC      | Hungry Coyote Import Store      | 5 698 023,67 |\n| RANCH      | Rancho grande                   | 5 559 110,08 |\n| GOURL      | Gourmet Lanchonetes             | 5 552 309,81 |\n| ANATR      | Ana Trujillo Emparedados y helados | 5 534 356,65 |",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4463
+    },
+    {
+      "question_id": "q03",
+      "category": "normal",
+      "question": "מה ההכנסה מכל קטגוריית מוצרים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסות לפי קטגוריה:\n\nBeverages: 92,163,184.18  \nConfections: 66,337,803.07  \nMeat/Poultry: 64,881,147.97  \nDairy Products: 58,018,116.79  \nCondiments: 55,795,126.78  \nSeafood: 49,921,604.17  \nProduce: 32,701,119.88  \nGrains/Cereals: 28,568,530.34",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4377
+    },
+    {
+      "question_id": "q04",
+      "category": "normal",
+      "question": "מהם חמשת המוצרים הנמכרים ביותר בכמות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "חמשת המוצרים עם כמות מכירה מרבית:\n\n- Louisiana Hot Spiced Okra – 206 213 יחידות  \n- Sir Rodney's Marmalade – 205 637 יחידות  \n- Teatime Chocolate Biscuits – 205 487 יחידות  \n- Sirop d'érable – 205 005 יחידות  \n- Gumbär Gummibärchen – 204 761 יחידות",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4285
+    },
+    {
+      "question_id": "q05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סה\"כ הזמנות בכל שנה:\n\n2012: 654  \n2013: 1 351  \n2014: 1 351  \n2015: 1 449  \n2016: 1 506  \n2017: 1 780  \n2018: 1 549  \n2019: 1 362  \n2020: 1 376  \n2021: 1 420  \n2022: 1 352  \n2023: 1 132",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4270
+    },
+    {
+      "question_id": "q06",
+      "category": "normal",
+      "question": "מה דמי המשלוח הממוצעים להזמנה?",
+      "ok": false,
+      "failure_kind": "no_tool_call",
+      "answer": "אין מידע בנתוני Northwind לגבי עלות המשלוח – אין טבלה שמכילה את סכומי המשלוח.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 823
+    }
+  ]
+}

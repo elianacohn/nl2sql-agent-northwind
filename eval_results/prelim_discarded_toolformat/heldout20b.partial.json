@@ -1,0 +1,230 @@
+{
+  "model": "gpt-oss-20b-groq",
+  "c": 6,
+  "n": 9,
+  "p_hat": 0.6666666666666666,
+  "wilson95": [
+    0.35419734749908977,
+    0.879418401317257
+  ],
+  "by_category": {
+    "normal": {
+      "c": 6,
+      "n": 9,
+      "wilson95": [
+        0.6666666666666666,
+        0.35419734749908977,
+        0.879418401317257
+      ]
+    }
+  },
+  "total_requests": 27,
+  "total_tokens": 35725,
+  "failures": [
+    {
+      "question_id": "h01",
+      "category": "normal",
+      "question": "כמה לקוחות יש במסד?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": "מסד הנתונים מכיל 93 לקוחות.",
+      "tools_called": [
+        "list_tables"
+      ],
+      "requests": 2,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 2239
+    },
+    {
+      "question_id": "h05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה בין 2020 ל-2022?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "בכל שנה בין 2020 ל‑2022 בוצעו ההזמנות הבאות:\n\n- 2020: 1 376\n- 2021: 1 420\n- 2022: 1 351",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3908
+    },
+    {
+      "question_id": "h06",
+      "category": "normal",
+      "question": "מי הלקוח עם מספר ההזמנות הגבוה ביותר, וכמה הזמנות הוא ביצע?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "לקוח עם מספר ההזמנות הגבוה ביותר הוא BSBEV עם 210 הזמנות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3861
+    }
+  ],
+  "runs": [
+    {
+      "question_id": "h01",
+      "category": "normal",
+      "question": "כמה לקוחות יש במסד?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": "מסד הנתונים מכיל 93 לקוחות.",
+      "tools_called": [
+        "list_tables"
+      ],
+      "requests": 2,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 2239
+    },
+    {
+      "question_id": "h02",
+      "category": "normal",
+      "question": "כמה מוצרים יש בכל קטגוריה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ב‑8 קטגוריות שונות יש סה״כ המוצרים הבאים:  \n\n| קטגוריה | מספר מוצרים |\n|----------|-------------|\n| Beverages | 12 |\n| Condiments | 12 |\n| Confections | 13 |\n| Dairy Products | 10 |\n| Grains/Cereals | 7 |\n| Meat/Poultry | 6 |\n| Produce | 5 |\n| Seafood | 12 |",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3965
+    },
+    {
+      "question_id": "h03",
+      "category": "normal",
+      "question": "מהן שלוש המדינות עם מספר ההזמנות הגבוה ביותר לפי מדינת הלקוח?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "שלוש המדינות עם מספר ההזמנות הגבוה ביותר לפי מדינת הלקוח:\n\nUSA – 2 280 הזמנות  \nFrance – 1 909 הזמנות  \nGermany – 1 895 הזמנות",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5530
+    },
+    {
+      "question_id": "h04",
+      "category": "normal",
+      "question": "מה סך דמי המשלוח (Freight) של כל החברות המשלחות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סך דמי המשלוח לכל חברת שילוח:\n\n- Federal Shipping : 1 358 039,25\n- Speedy Express : 1 330 884,75\n- United Package : 1 358 546,50",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 1.5,
+      "tokens": 3949
+    },
+    {
+      "question_id": "h05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה בין 2020 ל-2022?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "בכל שנה בין 2020 ל‑2022 בוצעו ההזמנות הבאות:\n\n- 2020: 1 376\n- 2021: 1 420\n- 2022: 1 351",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3908
+    },
+    {
+      "question_id": "h06",
+      "category": "normal",
+      "question": "מי הלקוח עם מספר ההזמנות הגבוה ביותר, וכמה הזמנות הוא ביצע?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "לקוח עם מספר ההזמנות הגבוה ביותר הוא BSBEV עם 210 הזמנות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3861
+    },
+    {
+      "question_id": "h07",
+      "category": "normal",
+      "question": "מה המחיר הממוצע של מוצר בקטגוריית Beverages?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המחיר הממוצע של מוצר בקטגוריית Beverages הוא 37,98.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3895
+    },
+    {
+      "question_id": "h08",
+      "category": "normal",
+      "question": "כמה מוצרים הופסקו (Discontinued)?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סה״כ 8 מוצרים הופסקו (Discontinued=1):\n\nProductID | ProductName | Discontinued\n--- | --- | ---\n5 | Chef Anton's Gumbo Mix | 1\n9 | Mishi Kobe Niku | 1\n17 | Alice Mutton | 1\n24 | Guaraná Fantástica | 1\n28 | Rössle Sauerkraut | 1\n29 | Thüringer Rostbratwurst | 1\n42 | Singaporean Hokkien Fried Mee | 1\n53 | Perth Pasties | 1",
+      "tools_called": [
+        "run_select_query"
+      ],
+      "requests": 2,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1952
+    },
+    {
+      "question_id": "h09",
+      "category": "normal",
+      "question": "מה סך ההכנסות ממוצרים של הספק Exotic Liquids?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסות הכוללות ממוצרים של הספק Exotic Liquids: 9 484 309,06.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 6426
+    }
+  ]
+}

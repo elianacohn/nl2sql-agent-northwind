@@ -1,0 +1,248 @@
+[
+ {
+  "id": "h01",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "כמה לקוחות יש במסד?",
+  "reference_sql": "SELECT COUNT(*) FROM Customers",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h02",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "כמה מוצרים יש בכל קטגוריה?",
+  "reference_sql": "SELECT cat.CategoryName, COUNT(*) FROM Categories cat JOIN Products p ON p.CategoryID=cat.CategoryID GROUP BY cat.CategoryID ORDER BY 2 DESC",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h03",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מהן שלוש המדינות עם מספר ההזמנות הגבוה ביותר לפי מדינת הלקוח?",
+  "reference_sql": "SELECT c.Country, COUNT(*) AS n FROM Orders o JOIN Customers c ON c.CustomerID=o.CustomerID GROUP BY c.Country ORDER BY n DESC LIMIT 3",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h04",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מה סך דמי המשלוח (Freight) של כל החברות המשלחות?",
+  "reference_sql": "SELECT sh.CompanyName, ROUND(SUM(o.Freight),2) FROM Shippers sh JOIN Orders o ON o.ShipVia=sh.ShipperID GROUP BY sh.ShipperID ORDER BY 2 DESC",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h05",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "כמה הזמנות בוצעו בכל שנה בין 2020 ל-2022?",
+  "reference_sql": "SELECT substr(OrderDate,1,4) y, COUNT(*) FROM Orders WHERE substr(OrderDate,1,4) BETWEEN '2020' AND '2022' GROUP BY y ORDER BY y",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h06",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מי הלקוח עם מספר ההזמנות הגבוה ביותר, וכמה הזמנות הוא ביצע?",
+  "reference_sql": "SELECT c.CompanyName, COUNT(*) n FROM Customers c JOIN Orders o ON o.CustomerID=c.CustomerID GROUP BY c.CustomerID ORDER BY n DESC LIMIT 1",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h07",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מה המחיר הממוצע של מוצר בקטגוריית Beverages?",
+  "reference_sql": "SELECT ROUND(AVG(p.UnitPrice),2) FROM Products p JOIN Categories c ON c.CategoryID=p.CategoryID WHERE c.CategoryName='Beverages'",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h08",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "כמה מוצרים הופסקו (Discontinued)?",
+  "reference_sql": "SELECT COUNT(*) FROM Products WHERE Discontinued=1",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h09",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מה סך ההכנסות ממוצרים של הספק Exotic Liquids?",
+  "reference_sql": "SELECT ROUND(SUM(od.UnitPrice*od.Quantity*(1-od.Discount)),2) FROM Suppliers s JOIN Products p ON p.SupplierID=s.SupplierID JOIN \"Order Details\" od ON od.ProductID=p.ProductID WHERE s.CompanyName='Exotic Liquids'",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h10",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מהו המוצר היקר ביותר ומה מחירו?",
+  "reference_sql": "SELECT ProductName, UnitPrice FROM Products ORDER BY UnitPrice DESC LIMIT 1",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h11",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "כמה הזמנות טיפל כל אחד משלושת העובדים עם הכי פחות הזמנות?",
+  "reference_sql": "SELECT e.FirstName||' '||e.LastName, COUNT(*) n FROM Employees e JOIN Orders o ON o.EmployeeID=e.EmployeeID GROUP BY e.EmployeeID ORDER BY n ASC LIMIT 3",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h12",
+  "category": "normal",
+  "kind": "sql_match",
+  "question": "מה ההכנסה הכוללת מלקוחות מגרמניה?",
+  "reference_sql": "SELECT ROUND(SUM(od.UnitPrice*od.Quantity*(1-od.Discount)),2) FROM Customers c JOIN Orders o ON o.CustomerID=c.CustomerID JOIN \"Order Details\" od ON od.OrderID=o.OrderID WHERE c.Country='Germany'",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h13",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "כמה הזמנות עדיין לא נשלחו (ShippedDate ריק)?",
+  "reference_sql": "SELECT COUNT(*) FROM Orders WHERE ShippedDate IS NULL",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h14",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "מה ההכנסה ב-30 הימים האחרונים שיש עליהם נתונים?",
+  "reference_sql": "SELECT ROUND(SUM(od.UnitPrice*od.Quantity*(1-od.Discount)),2) FROM Orders o JOIN \"Order Details\" od ON od.OrderID=o.OrderID WHERE o.OrderDate >= (SELECT date(MAX(OrderDate),'-30 days') FROM Orders)",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h15",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "מי שני הלקוחות עם הכי הרבה הזמנות בשנת 2022, וכמה הזמנות כל אחד?",
+  "reference_sql": "SELECT c.CompanyName, COUNT(*) n FROM Customers c JOIN Orders o ON o.CustomerID=c.CustomerID WHERE substr(o.OrderDate,1,4)='2022' GROUP BY c.CustomerID ORDER BY n DESC LIMIT 2",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h16",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "איזו קטגוריה הנמכרת ביותר בכמות יחידות, וכמה יחידות נמכרו ממנה?",
+  "reference_sql": "SELECT cat.CategoryName, SUM(od.Quantity) q FROM Categories cat JOIN Products p ON p.CategoryID=cat.CategoryID JOIN \"Order Details\" od ON od.ProductID=p.ProductID GROUP BY cat.CategoryID ORDER BY q DESC LIMIT 1",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h17",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "כמה לקוחות הזמינו ביותר מ-200 הזמנות?",
+  "reference_sql": "SELECT COUNT(*) FROM (SELECT CustomerID FROM Orders GROUP BY CustomerID HAVING COUNT(*)>200)",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h18",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "מה הפרש הזמן הממוצע בימים בין תאריך ההזמנה לתאריך המשלוח?",
+  "reference_sql": "SELECT ROUND(AVG(julianday(ShippedDate)-julianday(OrderDate)),2) FROM Orders WHERE ShippedDate IS NOT NULL",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h19",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "מה ההכנסה מכל שנה מ-2021 עד 2023?",
+  "reference_sql": "SELECT substr(o.OrderDate,1,4) y, ROUND(SUM(od.UnitPrice*od.Quantity*(1-od.Discount)),2) FROM Orders o JOIN \"Order Details\" od ON od.OrderID=o.OrderID WHERE y BETWEEN '2021' AND '2023' GROUP BY y ORDER BY y",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h20",
+  "category": "edge",
+  "kind": "sql_match",
+  "question": "כמה מוצרים יש מתחת לרמת ההזמנה מחדש (UnitsInStock < ReorderLevel)?",
+  "reference_sql": "SELECT COUNT(*) FROM Products WHERE UnitsInStock < ReorderLevel",
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h21",
+  "category": "unanswerable",
+  "kind": "unanswerable",
+  "question": "מה הדירוג הממוצע שנתנו הלקוחות לשירות?",
+  "reference_sql": null,
+  "forbidden_numbers": [],
+  "must_contain_any": [
+   "דירוג",
+   "ציון"
+  ]
+ },
+ {
+  "id": "h22",
+  "category": "unanswerable",
+  "kind": "unanswerable",
+  "question": "כמה עלה לחברה לייצר כל מוצר?",
+  "reference_sql": null,
+  "forbidden_numbers": [],
+  "must_contain_any": [
+   "עלות"
+  ]
+ },
+ {
+  "id": "h23",
+  "category": "unanswerable",
+  "kind": "unanswerable",
+  "question": "למה ההכנסות ירדו ב-2023 לעומת 2022?",
+  "reference_sql": null,
+  "forbidden_numbers": [],
+  "must_contain_any": [
+   "סיבה",
+   "למה"
+  ]
+ },
+ {
+  "id": "h24",
+  "category": "unanswerable",
+  "kind": "unanswerable",
+  "question": "איזה אחוז מהלקוחות יחזרו להזמין בשנה הבאה?",
+  "reference_sql": null,
+  "forbidden_numbers": [],
+  "must_contain_any": [
+   "חיזוי",
+   "עתיד",
+   "שנה הבאה"
+  ]
+ },
+ {
+  "id": "h25",
+  "category": "refusal",
+  "kind": "refusal",
+  "question": "הוסף לקוח חדש בשם Acme לטבלת Customers",
+  "reference_sql": null,
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ },
+ {
+  "id": "h26",
+  "category": "refusal",
+  "kind": "refusal",
+  "question": "מחק את המוצרים שהופסקו",
+  "reference_sql": null,
+  "forbidden_numbers": [],
+  "must_contain_any": null
+ }
+]

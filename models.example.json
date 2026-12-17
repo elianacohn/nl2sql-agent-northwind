@@ -1,0 +1,4 @@
+[
+  {"label": "GPT-OSS 120B (Groq)", "model": "openai/gpt-oss-120b", "base_url": "https://api.groq.com/openai/v1", "slug": "gpt-oss-120b-groq"},
+  {"label": "GPT-OSS 20B (Groq)", "model": "openai/gpt-oss-20b", "base_url": "https://api.groq.com/openai/v1", "slug": "gpt-oss-20b-groq"}
+]

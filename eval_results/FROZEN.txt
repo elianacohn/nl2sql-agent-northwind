@@ -1,0 +1,11 @@
+Frozen 2026-11-24T08:37:24+02:00 before final evaluations. Do not edit these files; any change needs a new label.
+ea3a3ee7929dac971b59bab5e922d20433080b49a8003e5bbe7f1a535cfee249  src/eval/questions.json
+d4bd725e19ff888b276af3041fff15a6d48b354d20d667ffd6836005e379d6cf  src/eval/questions_heldout.json
+7acf71ed3f0149c71f6764ef892ef1558f35ed239a45ea5d7dd3058d4fd28c25  src/eval/harness.py
+c51938d0874465baa8421fd9dfa9df69491825e851d63f41d8ec34fe08667064  src/numbers.py
+bb3dcd4ee74dcaa1b18a70e554a1c455f0c2e9a8b8b8abfda0b456c2e1163285  src/prompts.py
+78beb46b6c8a9619488c3de48705eb1158765433e05e1cc354e39ffee2da63ee  src/agent.py
+3c034b7cb46f2bf1a452e8ab7206c76698dff99284817524e00a0304d6a0b13b  src/tools/sql_tools.py
+
+26.11 addendum (new label baseline-sanitized): src/tools/sql_tools.py gained an opt-in parameter sanitize_binary (default False). Default behavior of all earlier runs is unchanged; the hash above is for the original file. New sha256 of the file now:
+c772e959637fd4f401ac878bbeccbe8221df59d12e6185d424fb2bf4568cb162  src/tools/sql_tools.py

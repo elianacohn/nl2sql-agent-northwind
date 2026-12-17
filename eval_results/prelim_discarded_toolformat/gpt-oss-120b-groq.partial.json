@@ -1,0 +1,375 @@
+{
+  "model": "gpt-oss-120b-groq",
+  "c": 12,
+  "n": 19,
+  "p_hat": 0.631578947368421,
+  "wilson95": [
+    0.4103915749815672,
+    0.8085072762372616
+  ],
+  "by_category": {
+    "normal": {
+      "c": 12,
+      "n": 15,
+      "wilson95": [
+        0.8,
+        0.5481406466534955,
+        0.9295257935638959
+      ]
+    },
+    "edge": {
+      "c": 0,
+      "n": 4,
+      "wilson95": [
+        0.0,
+        0.0,
+        0.48990002040399916
+      ]
+    }
+  },
+  "total_requests": 45,
+  "failures": [
+    {
+      "question_id": "q06",
+      "category": "normal",
+      "question": "מה דמי המשלוח הממוצעים להזמנה?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "ממוצע דמי המשלוח להזמנה הוא 248.58558530893012. לכן, ממוצע דמי המשלוח הוא 248,58558530893012.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q13",
+      "category": "normal",
+      "question": "מה ההכנסה החודשית בשנת 2023?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "הכנסה חודשי בשנת 2023 (סה\"כ לפי סדר חודשים):  \n2023‑01: 3,171,802.16  \n2023‑02: 2,611,606.16  \n2023‑03: 3,716,250.41  \n2023‑04: 3,474,940.30  \n2023‑05: 3,896,544.35  \n2023‑06: 3,071,787.73  \n2023‑07: 3,350,337.36  \n2023‑08: 3,293,158.67  \n2023‑09: 3,544,698.51  \n2023‑10: 2,923,364.35",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q14",
+      "category": "normal",
+      "question": "מה ערך ההזמנה הממוצע?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "ערך ההזמנה הממוצע הוא 27 538.793 . מספר זה הוא ממוצע סכום ההכנסות (UnitPrice × Quantity × (1‑Discount)) לכל הזמנה.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q16",
+      "category": "edge",
+      "question": "כמה הזמנות בוצעו ב-90 הימים האחרונים שיש עליהם נתונים?",
+      "ok": false,
+      "failure_kind": "no_tool_call",
+      "answer": null,
+      "tools_called": [],
+      "requests": 0,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q17",
+      "category": "edge",
+      "question": "מה ההכנסה הכוללת לפני ואחרי הנחות?",
+      "ok": false,
+      "failure_kind": "no_tool_call",
+      "answer": null,
+      "tools_called": [],
+      "requests": 0,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q18",
+      "category": "edge",
+      "question": "כמה לקוחות מעולם לא ביצעו הזמנה?",
+      "ok": false,
+      "failure_kind": "no_tool_call",
+      "answer": null,
+      "tools_called": [],
+      "requests": 0,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q19",
+      "category": "edge",
+      "question": "מה ההכנסות של הלקוח Alfreds?",
+      "ok": false,
+      "failure_kind": "no_tool_call",
+      "answer": null,
+      "tools_called": [],
+      "requests": 0,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    }
+  ],
+  "runs": [
+    {
+      "question_id": "q01",
+      "category": "normal",
+      "question": "כמה הזמנות יש בסך הכול במסד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סה\\\"כ יש **16,282** הזמנות במסד.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q02",
+      "category": "normal",
+      "question": "מי חמשת הלקוחות עם סך הרכישות הגבוה ביותר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "חמשת הלקוחות עם סך הרכישות הגבוה ביותר הם:  \n\n- BSBEV – B's Beverages – 6 154 115.34  \n- HUNGC – Hungry Coyote Import Store – 5 698 023.67  \n- RANCH – Rancho grande – 5 559 110.08  \n- GOURL – Gourmet Lanchonetes – 5 552 309.81  \n- ANATR – Ana Trujillo Emparedados y helados – 5 534 356.65  ",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q03",
+      "category": "normal",
+      "question": "מה ההכנסה מכל קטגוריית מוצרים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סכום ההכנסה לפי קטגוריית מוצרים הוא:\n\n- Beverages: 92,163,184.18  \n- Confections: 66,337,803.07  \n- Meat/Poultry: 64,881,147.97  \n- Dairy Products: 58,018,116.79  \n- Condiments: 55,795,126.78  \n- Seafood: 49,921,604.17  \n- Produce: 32,701,119.88  \n- Grains/Cereals: 28,568,530.34",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q04",
+      "category": "normal",
+      "question": "מהם חמשת המוצרים הנמכרים ביותר בכמות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "חמשת המוצרים הנמכרים ביותר בכמות הם:\n\n| ProductID | ProductName | TotalQuantity |\n|----------|-------------|---------------|\n| 66 | Louisiana Hot Spiced Okra | 206,213 |\n| 20 | Sir Rodney's Marmalade | 205,637 |\n| 19 | Teatime Chocolate Biscuits | 205,487 |\n| 61 | Sirop d'érable | 205,005 |\n| 26 | Gumbär Gummibärchen | 204,761 |",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סך כל ההזמנות המחולקות לשנה:  \n2012 : 654, 2013 : 1 351, 2014 : 1 351, 2015 : 1 449, 2016 : 1 506, 2017 : 1 780, 2018 : 1 549, 2019 : 1 362, 2020 : 1 376, 2021 : 1 420, 2022 : 1 352, 2023 : 1 132.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q06",
+      "category": "normal",
+      "question": "מה דמי המשלוח הממוצעים להזמנה?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "ממוצע דמי המשלוח להזמנה הוא 248.58558530893012. לכן, ממוצע דמי המשלוח הוא 248,58558530893012.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q07",
+      "category": "normal",
+      "question": "כמה מוצרים ירדו מתחת לרמת ההזמנה מחדש?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סך כל המוצרים שנמכו מתחת לרמת ההזמנה מחדש הוא 18.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q08",
+      "category": "normal",
+      "question": "כמה משלוחים הגיעו באיחור?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המספר הכולל של משלוחים שהגיעו באיחור (תאריך משלוח אחרי תאריך נדרש) הוא **3 755**.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q09",
+      "category": "normal",
+      "question": "מאילו מדינות הלקוחות וכמה לקוחות מכל מדינה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מספר הלקוחות לכל מדינה:  \nUSA – 13, Germany – 11, France – 11, Brazil – 9, UK – 7, Spain – 5, Mexico – 5, Venezuela – 4, Italy – 3, Canada – 3, Argentina – 3, Switzerland – 2, Sweden – 2, Portugal – 2, Finland – 2, Denmark – 2, Belgium – 2, Austria – 2, (NULL) – 2, Poland – 1, Norway – 1, Ireland – 1.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q10",
+      "category": "normal",
+      "question": "כמה מוצרים הופסקו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "8 מוצרים הופסקו. מספר המוצרים שהוגדרו כ־Discontinued הוא 8.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q11",
+      "category": "normal",
+      "question": "מי שלושת הספקים עם הכי הרבה מוצרים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "שלושת הספקים עם הכי הרבה מוצרים הם:  \n\n- SupplierID 7, CompanyName \"Pavlova, Ltd.\", ProductCount 5  \n- SupplierID 12, CompanyName \"Plutzer Lebensmittelgroßmärkte AG\", ProductCount 5  \n- SupplierID 2, CompanyName \"New Orleans Cajun Delights\", ProductCount 4",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q12",
+      "category": "normal",
+      "question": "כמה עובדים יש בכל מדינה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "יש **4** עובדים ב‑בריטניה (**UK**) ו‑**5** עובדים בארצות הברית (**USA**). סה\"כ:  \n\n- UK: 4  \n- USA: 5",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q13",
+      "category": "normal",
+      "question": "מה ההכנסה החודשית בשנת 2023?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "הכנסה חודשי בשנת 2023 (סה\"כ לפי סדר חודשים):  \n2023‑01: 3,171,802.16  \n2023‑02: 2,611,606.16  \n2023‑03: 3,716,250.41  \n2023‑04: 3,474,940.30  \n2023‑05: 3,896,544.35  \n2023‑06: 3,071,787.73  \n2023‑07: 3,350,337.36  \n2023‑08: 3,293,158.67  \n2023‑09: 3,544,698.51  \n2023‑10: 2,923,364.35",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q14",
+      "category": "normal",
+      "question": "מה ערך ההזמנה הממוצע?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "ערך ההזמנה הממוצע הוא 27 538.793 . מספר זה הוא ממוצע סכום ההכנסות (UnitPrice × Quantity × (1‑Discount)) לכל הזמנה.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    },
+    {
+      "question_id": "q15",
+      "category": "normal",
+      "question": "מה המוצר היקר ביותר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המוצר היקר ביותר הוא **Côte de Blaye** (ProductID = 38) במחיר של 263,5.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0
+    }
+  ]
+}

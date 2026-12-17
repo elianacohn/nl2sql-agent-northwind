@@ -1,0 +1,22 @@
+# Render Blueprint for a free web service. LLM_API_KEY is set in the Render dashboard
+# (sync: false), never in this file.
+services:
+  - type: web
+    name: northwind-nl2sql-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python data/download.py
+    startCommand: python -m src.ui.app
+    envVars:
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: GRADIO_SERVER_NAME
+        value: 0.0.0.0
+      - key: DEMO_MAX_DAILY
+        value: "150"
+      - key: DEMO_MAX_PER_IP
+        value: "15"

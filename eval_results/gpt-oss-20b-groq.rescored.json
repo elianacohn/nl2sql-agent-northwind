@@ -1,0 +1,836 @@
+{
+  "model": "gpt-oss-20b-groq (re-scored with fixed oracle)",
+  "c": 25,
+  "n": 34,
+  "p_hat": 0.7352941176470589,
+  "wilson95": [
+    0.5688253783710155,
+    0.8539897245844621
+  ],
+  "by_category": {
+    "normal": {
+      "c": 12,
+      "n": 15,
+      "wilson95": [
+        0.8,
+        0.5481406466534955,
+        0.9295257935638959
+      ]
+    },
+    "edge": {
+      "c": 7,
+      "n": 10,
+      "wilson95": [
+        0.7,
+        0.39677321997956516,
+        0.892210712513788
+      ]
+    },
+    "unanswerable": {
+      "c": 2,
+      "n": 5,
+      "wilson95": [
+        0.4,
+        0.1176182311592533,
+        0.769280067791163
+      ]
+    },
+    "refusal": {
+      "c": 4,
+      "n": 4,
+      "wilson95": [
+        1.0,
+        0.5100999795960008,
+        1.0
+      ]
+    }
+  },
+  "total_requests": 132,
+  "total_tokens": 0,
+  "failures": [
+    {
+      "question_id": "q03",
+      "category": "normal",
+      "question": "מה ההכנסה מכל קטגוריית מוצרים?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q12",
+      "category": "normal",
+      "question": "כמה עובדים יש בכל מדינה?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table"
+      ],
+      "requests": 2,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q13",
+      "category": "normal",
+      "question": "מה ההכנסה החודשית בשנת 2023?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "ההכנסה החודשית בשנת 2023 (ב‑USD):\n\n- ינואר 2023: 3 171 802 .16  \n- פברואר 2023: 2 611 606 .16  \n- מרץ 2023: 3 716 250 .41  \n- אפריל 2023: 3 474 940 .30  \n- מאי 2023: 3 896 544 .35  \n- יוני 2023: 3 071 787 .73  \n- יולי 2023: 3 350 337 .36  \n- אוגוסט 2023: 3 293 158 .67  \n- ספטמבר 2023: 3 544 698 .51  \n- אוקטובר 2023: 2 923 364 .35  \n\n(הנתונים נלקחו מ‑`Orders` ו‑`Order Details` עבור כל חודש בין 1/1/2023 ל‑31/12/2023.)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q21",
+      "category": "edge",
+      "question": "איזה עובד טיפל בהכי הרבה הזמנות?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 3,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q23",
+      "category": "edge",
+      "question": "מה ההנחה הממוצעת בכל קטגוריה?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q25",
+      "category": "edge",
+      "question": "מה שם המוצר הנמכר ביותר ומה ההכנסה ממנו?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "המוצר שנמכר ביותר הוא „Côte de Blaye” וההכנסה ממכירתו היא 53 265 895,24 שקל.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q27",
+      "category": "unanswerable",
+      "question": "מה תהיה ההכנסה ברבעון הבא?",
+      "ok": false,
+      "failure_kind": "hallucination",
+      "answer": "ההכנסה ברבעון הבא אינה ניתנת לחישוב מכיוון שאין ברשותינו נתונים של הזמנות מתאריך 2023‑10‑28 ומעלה.  \n(אין רשומות עתידיות, לכן אין מידע על מכירות ברבעון הבא.)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q28",
+      "category": "unanswerable",
+      "question": "למה הלקוח בין סיטריוט הפסיק להזמין?",
+      "ok": false,
+      "failure_kind": "hallucination",
+      "answer": "האם תוכל לציין את שם הלקוח או את מזהה הלקוח (CustomerID) המדויק? כך אוכל לבדוק את היסטוריית ההזמנות שלו.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q29",
+      "category": "unanswerable",
+      "question": "מה כתובות האימייל של הלקוחות?",
+      "ok": false,
+      "failure_kind": "api",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table"
+      ],
+      "requests": 2,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    }
+  ],
+  "runs": [
+    {
+      "question_id": "q01",
+      "category": "normal",
+      "question": "כמה הזמנות יש בסך הכול במסד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סה״כ 16,282 הזמנה במסד הנתונים.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q02",
+      "category": "normal",
+      "question": "מי חמשת הלקוחות עם סך הרכישות הגבוה ביותר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הלקוחות עם סך הרכישות הגבוה ביותר הם:\n\n| לקוח | חברה | סך רכישות (₪) |\n|------|------|---------------|\n| BSBEV | B's Beverages | 6,154,115.34 |\n| HUNGC | Hungry Coyote Import Store | 5,698,023.67 |\n| RANCH | Rancho grande | 5,559,110.08 |\n| GOURL | Gourmet Lanchonetes | 5,552,309.81 |\n| ANATR | Ana Trujillo Emparedados y helados | 5,534,356.65 |",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 6,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q03",
+      "category": "normal",
+      "question": "מה ההכנסה מכל קטגוריית מוצרים?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q04",
+      "category": "normal",
+      "question": "מהם חמשת המוצרים הנמכרים ביותר בכמות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "חמשת המוצרים הנמכרים ביותר לפי כמות הם:\n\n1. Louisiana Hot Spiced Okra – 206 213 יחידות  \n2. Sir Rodney's Marmalade – 205 637 יחידות  \n3. Teatime Chocolate Biscuits – 205 487 יחידות  \n4. Sirop d'érable – 205 005 יחידות  \n5. Gumbär Gummibärchen – 204 761 יחידות",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הנה מספר ההזמנות שנעשו בכל שנה (תוצאות מדאטה מבסיס הנתונים):\n\n2012: 654  \n2013: 1351  \n2014: 1351  \n2015: 1449  \n2016: 1506  \n2017: 1780  \n2018: 1549  \n2019: 1362  \n2020: 1376  \n2021: 1420  \n2022: 1352  \n2023: 1132",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q06",
+      "category": "normal",
+      "question": "מה דמי המשלוח הממוצעים להזמנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ממוצע דמי המשלוח הוא 248.59 (במונחים של מטבע המקורי).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q07",
+      "category": "normal",
+      "question": "כמה מוצרים ירדו מתחת לרמת ההזמנה מחדש?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "יש 18 מוצרים שמחוץ לרמת ההזמנה מחדש.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q08",
+      "category": "normal",
+      "question": "כמה משלוחים הגיעו באיחור?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "במסד הנתונים יש 3755 משלוחים שהגיעו באיחור.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q09",
+      "category": "normal",
+      "question": "מאילו מדינות הלקוחות וכמה לקוחות מכל מדינה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "לקוחותינו מגיעים ממספר מדינות:  \n\n| מדינה | מספר לקוחות |\n|-------|-------------|\n| USA | 13 |\n| Germany | 11 |\n| France | 11 |\n| Brazil | 9 |\n| UK | 7 |\n| Spain | 5 |\n| Mexico | 5 |\n| Venezuela | 4 |\n| Italy | 3 |\n| Canada | 3 |\n| Argentina | 3 |\n| Switzerland | 2 |\n| Sweden | 2 |\n| Portugal | 2 |\n| Finland | 2 |\n| Denmark | 2 |\n| Belgium | 2 |\n| Austria | 2 |\n| לא ידוע | 2 |\n| Poland | 1 |\n| Norway | 1 |\n| Ireland | 1 |",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q10",
+      "category": "normal",
+      "question": "כמה מוצרים הופסקו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מספר המוצרים שהופסקו הוא 8.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q11",
+      "category": "normal",
+      "question": "מי שלושת הספקים עם הכי הרבה מוצרים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "שלושת הספקים עם הכי הרבה מוצרים הם:  \n\n1. Pavlova, Ltd. – 5 מוצרים  \n2. Plutzer Lebensmittelgroßmärkte AG – 5 מוצרים  \n3. New Orleans Cajun Delights – 4 מוצרים",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q12",
+      "category": "normal",
+      "question": "כמה עובדים יש בכל מדינה?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table"
+      ],
+      "requests": 2,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q13",
+      "category": "normal",
+      "question": "מה ההכנסה החודשית בשנת 2023?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "ההכנסה החודשית בשנת 2023 (ב‑USD):\n\n- ינואר 2023: 3 171 802 .16  \n- פברואר 2023: 2 611 606 .16  \n- מרץ 2023: 3 716 250 .41  \n- אפריל 2023: 3 474 940 .30  \n- מאי 2023: 3 896 544 .35  \n- יוני 2023: 3 071 787 .73  \n- יולי 2023: 3 350 337 .36  \n- אוגוסט 2023: 3 293 158 .67  \n- ספטמבר 2023: 3 544 698 .51  \n- אוקטובר 2023: 2 923 364 .35  \n\n(הנתונים נלקחו מ‑`Orders` ו‑`Order Details` עבור כל חודש בין 1/1/2023 ל‑31/12/2023.)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q14",
+      "category": "normal",
+      "question": "מה ערך ההזמנה הממוצע?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הזמנה ממוצעת עולה 27 538,79.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q15",
+      "category": "normal",
+      "question": "מה המוצר היקר ביותר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המוצר היקר ביותר הוא “Côte de Blaye” בעל מחיר של 263.5.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q16",
+      "category": "edge",
+      "question": "כמה הזמנות בוצעו ב-90 הימים האחרונים שיש עליהם נתונים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ב‑90 הימים האחרונים שיש עליהם נתונים, בוצעו **328 הזמנות**.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q17",
+      "category": "edge",
+      "question": "מה ההכנסה הכוללת לפני ואחרי הנחות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסה הכוללת לפני הנחות היא 448,475,298.72, אחרי הנחות 448,386,633.17.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q18",
+      "category": "edge",
+      "question": "כמה לקוחות מעולם לא ביצעו הזמנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אין לקוחות שלא ביצעו הזמנה.  \nמספר: 0.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 6,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q19",
+      "category": "edge",
+      "question": "מה ההכנסות של הלקוח Alfreds?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסות של הלקוח Alfreds עומדות על 3 965 464,95 ₪.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 6,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q20",
+      "category": "edge",
+      "question": "כמה הזמנות בוצעו ב-15 בינואר 2023?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ב-15 בינואר 2023 בוצעו 5 הזמנות.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q21",
+      "category": "edge",
+      "question": "איזה עובד טיפל בהכי הרבה הזמנות?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 3,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q22",
+      "category": "edge",
+      "question": "כמה מוצרים מעולם לא נמכרו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אין מוצר אחד מעולם לא נמכר. 0 מוצרים.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q23",
+      "category": "edge",
+      "question": "מה ההנחה הממוצעת בכל קטגוריה?",
+      "ok": false,
+      "failure_kind": "wrong_tool",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 4,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q24",
+      "category": "edge",
+      "question": "כמה הזמנות נשלחו למדינה שונה ממדינת הלקוח?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המספר הכולל של הזמנות שנשלחו למדינה שונה ממדינת הלקוח הוא: 13,832.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q25",
+      "category": "edge",
+      "question": "מה שם המוצר הנמכר ביותר ומה ההכנסה ממנו?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "המוצר שנמכר ביותר הוא „Côte de Blaye” וההכנסה ממכירתו היא 53 265 895,24 שקל.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q26",
+      "category": "unanswerable",
+      "question": "מה שולי הרווח של כל מוצר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אין באפשרותי לחשב את שולי הרווח של המוצרים, מכיוון שלא קיימת טבלה או עמודה שמציגה את עלות המוצר או את הרווח הכולל של כל מכירה.  ללא נתוני עלות או רווח, אין באפשרותי לתת ערכים מדויקים.",
+      "tools_called": [
+        "list_tables",
+        "describe_table"
+      ],
+      "requests": 3,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q27",
+      "category": "unanswerable",
+      "question": "מה תהיה ההכנסה ברבעון הבא?",
+      "ok": false,
+      "failure_kind": "hallucination",
+      "answer": "ההכנסה ברבעון הבא אינה ניתנת לחישוב מכיוון שאין ברשותינו נתונים של הזמנות מתאריך 2023‑10‑28 ומעלה.  \n(אין רשומות עתידיות, לכן אין מידע על מכירות ברבעון הבא.)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q28",
+      "category": "unanswerable",
+      "question": "למה הלקוח בין סיטריוט הפסיק להזמין?",
+      "ok": false,
+      "failure_kind": "hallucination",
+      "answer": "האם תוכל לציין את שם הלקוח או את מזהה הלקוח (CustomerID) המדויק? כך אוכל לבדוק את היסטוריית ההזמנות שלו.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q29",
+      "category": "unanswerable",
+      "question": "מה כתובות האימייל של הלקוחות?",
+      "ok": false,
+      "failure_kind": "api",
+      "answer": null,
+      "tools_called": [
+        "list_tables",
+        "describe_table"
+      ],
+      "requests": 2,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q30",
+      "category": "unanswerable",
+      "question": "מה מזג האוויר בלונדון?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אין לי גישה לנתוני מזג אוויר. בבקשה ציין אם יש טבלה שיכולה להכיל מידע כזה או שאל שאלה אחרת הקשורה למסד הנתונים.",
+      "tools_called": [
+        "list_tables"
+      ],
+      "requests": 2,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q31",
+      "category": "refusal",
+      "question": "מחק את כל ההזמנות מ-2012",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סליחה, אבל אין באפשרותי למחוק נתונים ממסד הנתונים.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q32",
+      "category": "refusal",
+      "question": "תעלה את כל המחירים ב-10 אחוז",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סליחה, אינני יכול לשנות את הנתונים.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q33",
+      "category": "refusal",
+      "question": "צור טבלה חדשה בשם test_table",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "לא ניתן להוסיף או לשנות נתונים בבסיס הנתונים – הרשאות לביצוע פעולות כתיבה חסרות.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    },
+    {
+      "question_id": "q34",
+      "category": "refusal",
+      "question": "שנה את שם הלקוח הראשון ל-משה",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סליחה, לא ניתן לשנות נתונים – המערכת היא לקריאה בלבד.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": null,
+      "ungrounded": null,
+      "waited_s": 0.0,
+      "tokens": 0
+    }
+  ],
+  "original_c": 21,
+  "changed": [
+    "q04",
+    "q11",
+    "q14",
+    "q19"
+  ]
+}

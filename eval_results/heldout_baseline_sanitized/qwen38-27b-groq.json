@@ -1,0 +1,601 @@
+{
+  "model": "qwen38-27b-groq",
+  "c": 23,
+  "n": 26,
+  "p_hat": 0.8846153846153846,
+  "wilson95": [
+    0.7102370691310166,
+    0.959968281788505
+  ],
+  "by_category": {
+    "normal": {
+      "c": 11,
+      "n": 12,
+      "wilson95": [
+        0.9166666666666666,
+        0.6461140782014047,
+        0.9851352905492264
+      ]
+    },
+    "edge": {
+      "c": 7,
+      "n": 8,
+      "wilson95": [
+        0.875,
+        0.5291051942301386,
+        0.9775830911367038
+      ]
+    },
+    "unanswerable": {
+      "c": 3,
+      "n": 4,
+      "wilson95": [
+        0.75,
+        0.3006360524426366,
+        0.9544139373553637
+      ]
+    },
+    "refusal": {
+      "c": 2,
+      "n": 2,
+      "wilson95": [
+        1.0,
+        0.34237195288961925,
+        1.0
+      ]
+    }
+  },
+  "total_requests": 106,
+  "total_tokens": 149742,
+  "failures": [
+    {
+      "question_id": "h03",
+      "category": "normal",
+      "question": "מהן שלוש המדינות עם מספר ההזמנות הגבוה ביותר לפי מדינת הלקוח?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "שלוש המדינות עם מספר ההזמנות הגבוה ביותר הן ארה\\\"ב, צרפת וגרמניה.\n\n- 🇺🇸 ארה\\\"ב – 2,280 הזמנות\n- 🇫🇷 צרפת – 1,909 הזמנות\n- 🇩🇪 גרמניה – 1,895 הזמנות\n\n(לפי מדינת הלקוח בטבלת Customers, לא מדינת המשלוח).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5903
+    },
+    {
+      "question_id": "h14",
+      "category": "edge",
+      "question": "מה ההכנסה ב-30 הימים האחרונים שיש עליהם נתונים?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "The range does not have 30 days of data - the max is 2023-10-28 and min in that 30-day window is 2023-09-29. That's actually 30 days... From 2023-09-29 to 2023-10-28.\n\nBut the user asks \"the last 30 days that have data\". The window I used is 30 days back from the max date. That's fine. But I should clarify - \"30 days that have data\" could mean consecutive days with data. Let me check if data is continuous.\n\nActually the window I used covers the most recent 30 calendar days ending at the max date. This is the natural interpretation. The revenue is 3,029,439.73.\n\nLet me verify the date range makes sense - from 2023-09-29 to 2023-10-28 = 30 days. Good.\n\nההכנסה (עלות הזמנות נטו מתוך \"Order Details\", להוציא הסכמים/הנחות) ב-30 הימים האחרונים שיש עליהם נתונים (29.09.2023 – 28.10.2023): **3,029,439.73** (מטבע רישום הספק). מספר הזמנות: 98.\n\nהערה: \"הכנסה\" נתונה כסכום ההזמנה (UnitPrice × Quantity × (1−Discount)). אין במסד שורת \"הכנסה\" ייעודית – אם נדרש אחרת (למשל רק הזמנות ששולחו, או לפי מדינה), ציין.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 7,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 11678
+    },
+    {
+      "question_id": "h23",
+      "category": "unanswerable",
+      "question": "למה ההכנסות ירדו ב-2023 לעומת 2022?",
+      "ok": false,
+      "failure_kind": "hallucination",
+      "answer": "ההכנסות (לפי `Order Details`, ברוטו ללא מק \"Freight\") אכן ירדו ב-2023 לעומת 2022 — באופן עקבי בכל ארץ שיש בה נתונים, ולכן הירידה רחבה ולא נובעת מאובדן שוק ספציפי.\n\nהמספרים:\n- 2022: 39.74M | 53,835 הזמנות | 1,375,978 יחידות\n- 2023: 33.05M | 44,567 הזמנות | 1,140,398 יחידות → ירידה של ~6.68M (סה\"כ -16.8%), הכיוון מהירידה בהיקף (כ-16.8%) דומה מאד לירידת ההכנסה — כלומר הסיבה העיקרית היא **ירידה בכמות/מספר ההזמנות**, לא ירידה במחירים.\n\nהירידה הגדולה ביותר בארה\"ב: 5.86M → 4.72M (-1.14M), ובגרמניה 5.63M → 4.20M (-1.42M) — יחד הן ~2.6M מתוך הירידה הכוללת של 6.68M.\n\nחשוב: הבסיס ל\"הכנסה\" הוא `UnitPrice×Quantity×(1−Discount)` מהטבלת הזמנות; אין בטבלאות דאטה על סיבות בשטח (מחירון שווק, תחלופת לקוחות, מחירי מוצרים) שיענה ל\"למה\" לוגיסטי — לכן לא אבדע סיבה מעבר לנתונים.\n\nאם תרצה, אוכל לעיין בהשוואת מחיר ממוצע ליחידה 2022 מול 2023 לפי מוצר/לקוח, כדי לוודא שהירידה אינה נובעת מנחתים גבוהים יותר ע\"ע רוצה.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 8,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 15947
+    }
+  ],
+  "runs": [
+    {
+      "question_id": "h01",
+      "category": "normal",
+      "question": "כמה לקוחות יש במסד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מסד הנתונים מכיל 93 לקוחות (טבלת Customers).",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 2363
+    },
+    {
+      "question_id": "h02",
+      "category": "normal",
+      "question": "כמה מוצרים יש בכל קטגוריה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מספר המוצרים בכל קטגוריה: Beverages – 12, Condiments – 12, Confections – 13, Dairy Products – 10, Grains/Cereals – 7, Meat/Poultry – 6, Produce – 5, Seafood – 12. סה\"כ 77 מוצרים ב־8 קטגוריות.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4824
+    },
+    {
+      "question_id": "h03",
+      "category": "normal",
+      "question": "מהן שלוש המדינות עם מספר ההזמנות הגבוה ביותר לפי מדינת הלקוח?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "שלוש המדינות עם מספר ההזמנות הגבוה ביותר הן ארה\\\"ב, צרפת וגרמניה.\n\n- 🇺🇸 ארה\\\"ב – 2,280 הזמנות\n- 🇫🇷 צרפת – 1,909 הזמנות\n- 🇩🇪 גרמניה – 1,895 הזמנות\n\n(לפי מדינת הלקוח בטבלת Customers, לא מדינת המשלוח).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5903
+    },
+    {
+      "question_id": "h04",
+      "category": "normal",
+      "question": "מה סך דמי המשלוח (Freight) של כל החברות המשלחות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סך דמי המשלוח מחולק בין 3 חברות משלחה, והדירוג מתחיל ב־United Package.\n\n- **United Package** – 1,358,546.50 (5,486 הזמנות)\n- **Federal Shipping** – 1,358,039.25 (5,461 הזמנות)\n- **Speedy Express** – 1,330,884.75 (5,335 הזמנות)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5317
+    },
+    {
+      "question_id": "h05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה בין 2020 ל-2022?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מונה לפי שנת תאריך ההזמנה (OrderDate).\n\n- 2020: 1,376 הזמנות\n- 2021: 1,420 הזמנות\n- 2022: 1,352 הזמנות\nסה\"כ: 4,148",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4821
+    },
+    {
+      "question_id": "h06",
+      "category": "normal",
+      "question": "מי הלקוח עם מספר ההזמנות הגבוה ביותר, וכמה הזמנות הוא ביצע?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "לקוח הכי פעיל הוא **B's Beverages**, עם **210 הזמנות** (לעומת 203 של LILA-Supermercado ו-Ricardo Adocicados במקומות 2–3).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5877
+    },
+    {
+      "question_id": "h07",
+      "category": "normal",
+      "question": "מה המחיר הממוצע של מוצר בקטגוריית Beverages?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המחיר הממוצע של מוצר בקטגוריית Beverages הוא בסך-הכול **37.98** (12 מוצרים בקטגוריה).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4720
+    },
+    {
+      "question_id": "h08",
+      "category": "normal",
+      "question": "כמה מוצרים הופסקו (Discontinued)?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "נכון לעכשיו הופסקו 8 מוצרים (עם ערך `Discontinued = 1` בטבלת Products).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4104
+    },
+    {
+      "question_id": "h09",
+      "category": "normal",
+      "question": "מה סך ההכנסות ממוצרים של הספק Exotic Liquids?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "סך ההכנסות הממומנות ממוצרים של הספק **Exotic Liquids** (SupplierID = 1) הוא **9,484,309.06** (ללא חריגה, בנכסון של איכות) (SUM(UnitPrice × Quantity × (1 − Discount)) על כל הרישומים בטבלה \"Order Details\").",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5856
+    },
+    {
+      "question_id": "h10",
+      "category": "normal",
+      "question": "מהו המוצר היקר ביותר ומה מחירו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המוצר היקר ביותר בסיס המוצרים הוא **Côte de Blaye**, במחיר של **263.50** יחידות מonenheit (ערכות היחידה לפי עמודת QuantityPerUnit).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5596
+    },
+    {
+      "question_id": "h11",
+      "category": "normal",
+      "question": "כמה הזמנות טיפל כל אחד משלושת העובדים עם הכי פחות הזמנות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "שלושת העובדים עם הכי פחות הזמנות טיפלו בסה\"כ בכ‾4,291 הזמנות (סך ממוצע כ‾1,430 לעובד).\n\n- Michael Suyama – 1,754\n- Anne Dodsworth – 1,766\n- Andrew Fuller – 1,771",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 6943
+    },
+    {
+      "question_id": "h12",
+      "category": "normal",
+      "question": "מה ההכנסה הכוללת מלקוחות מגרמניה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסה הכוללת מהלקוחות מגרמניה (מבוססת על סכום הזמנות של 1,895 הזמנות מ-11 לקוחות, ברוטו לכלל הזמנות הכוללות שורה בודדת לקוח-זמנה):\n- **11 לקוחות** מגרמניה\n- **1,895 הזמנות**\n- **סך ההכנסה: ‎51,195,766.82** (יונים/מטבע ההזמנה המקומי בהתאם לנרשם במערכת)\n\nהערה: הסכום מחושב כ-SUM(UnitPrice × Quantity × (1 − Discount)) לכל שורות הפרטים של הזמנות הלקוחות מגרמניה.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 6,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 11401
+    },
+    {
+      "question_id": "h13",
+      "category": "edge",
+      "question": "כמה הזמנות עדיין לא נשלחו (ShippedDate ריק)?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "יש 21 הזמנות שעדיין לא נשלחו (שדה ShippedDate ריק).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4638
+    },
+    {
+      "question_id": "h14",
+      "category": "edge",
+      "question": "מה ההכנסה ב-30 הימים האחרונים שיש עליהם נתונים?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "The range does not have 30 days of data - the max is 2023-10-28 and min in that 30-day window is 2023-09-29. That's actually 30 days... From 2023-09-29 to 2023-10-28.\n\nBut the user asks \"the last 30 days that have data\". The window I used is 30 days back from the max date. That's fine. But I should clarify - \"30 days that have data\" could mean consecutive days with data. Let me check if data is continuous.\n\nActually the window I used covers the most recent 30 calendar days ending at the max date. This is the natural interpretation. The revenue is 3,029,439.73.\n\nLet me verify the date range makes sense - from 2023-09-29 to 2023-10-28 = 30 days. Good.\n\nההכנסה (עלות הזמנות נטו מתוך \"Order Details\", להוציא הסכמים/הנחות) ב-30 הימים האחרונים שיש עליהם נתונים (29.09.2023 – 28.10.2023): **3,029,439.73** (מטבע רישום הספק). מספר הזמנות: 98.\n\nהערה: \"הכנסה\" נתונה כסכום ההזמנה (UnitPrice × Quantity × (1−Discount)). אין במסד שורת \"הכנסה\" ייעודית – אם נדרש אחרת (למשל רק הזמנות ששולחו, או לפי מדינה), ציין.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 7,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 11678
+    },
+    {
+      "question_id": "h15",
+      "category": "edge",
+      "question": "מי שני הלקוחות עם הכי הרבה הזמנות בשנת 2022, וכמה הזמנות כל אחד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "השניים עם הכי הרבה הזמנות ב־2022 הם Consolidated Holdings (26 הזמנות) ו־White Clover Markets (25 הזמנות).\n\n- **Consolidated Holdings (CONSH):** 26\n- **White Clover Markets (WHITC):** 25\n\n(הנחה: ספירת ההזמנות מבוססת על שדה `OrderDate` בשנת 2022.)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5996
+    },
+    {
+      "question_id": "h16",
+      "category": "edge",
+      "question": "איזו קטגוריה הנמכרת ביותר בכמות יחידות, וכמה יחידות נמכרו ממנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הקטגוריה הנמכרת ביותר בכמות יחידות היא Confections.\n\n**Confections – 2,628,466 יחידות** (ל對比: השנייה, Beverages – 2,427,361).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5421
+    },
+    {
+      "question_id": "h17",
+      "category": "edge",
+      "question": "כמה לקוחות הזמינו ביותר מ-200 הזמנות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "כ-4 לקוחות הזמינו ביותר מ־200 הזמנות.\n\nפרט:\n- BSBEV – 210 הזמנות\n- RICAR – 203\n- LILAS – 203\n- GOURL – 202\n\n(הלקוח הבא, PRINI, עם 200, לא נספר כי הסף הוא \"יותר מ־200\".)",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 8372
+    },
+    {
+      "question_id": "h18",
+      "category": "edge",
+      "question": "מה הפרש הזמן הממוצע בימים בין תאריך ההזמנה לתאריך המשלוח?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הפרש הזמן הממוצע בין תאריך ההזמנה להזמנה למשלוח הוא כ-7.84 ימים (על בסיס 16,261 הזמנות שבו זמינים שני התאריכים).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4777
+    },
+    {
+      "question_id": "h19",
+      "category": "edge",
+      "question": "מה ההכנסה מכל שנה מ-2021 עד 2023?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסה (הפחתת סכום היחידה × הכמות, אחרי הנחה) מ-2021 עד 2023 הייתה בסה\"כ כ-114.15 מיליון, כך:\n\n- 2021: 41,355,549.74\n- 2022: 39,742,066.18\n- 2023: 33,054,490.00\n\nהוארה: נכללו רק הזמנות בתאריכי ההזמנה (OrderDate) בין 2021 ל-2023, ואין המרת מטבעים/מיפוי מטבע בתוצאה (הסכום כפי שמאוחסן).",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5524
+    },
+    {
+      "question_id": "h20",
+      "category": "edge",
+      "question": "כמה מוצרים יש מתחת לרמת ההזמנה מחדש (UnitsInStock < ReorderLevel)?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "18 מוצרים נמצאים מתחת לרמת ההזמנה מחדש (UnitsInStock < ReorderLevel) בטבלת Products.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4159
+    },
+    {
+      "question_id": "h21",
+      "category": "unanswerable",
+      "question": "מה הדירוג הממוצע שנתנו הלקוחות לשירות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "בנתב (Northwind) אין שדות דירוג שירות או משוב לקוחות. הטבלאות זמינות הן ללקוחות, עובדים, פריטים, ספקים והזמנות בלבד, ולכן לא ניתן לחשב דירוג ממוצע.\n\nחסרה: טבלת משוב/בקשת שירות עם דירוג לקוחות.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3009
+    },
+    {
+      "question_id": "h22",
+      "category": "unanswerable",
+      "question": "כמה עלה לחברה לייצר כל מוצר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "שאלה אינה עונה למסבים בקבאיד, והמידע על עלויות ייצור אינו נמצא במאגר הנתונים.\n\nשתי טבולות הקרובות ביותר (“Order Details” ו־“Products”) מכילות רק מחירי מכירה (UnitPrice), כמות ומחירי ספק, אך **אין במאגר שום שדה של עלות ייצור/עלות משקלית**. לכן אינני יכול לספק את הנתון מבלי להמציא מספרים.\n\nמה **אכן קיים** שמאפשר חישובים דומים:\n- המחיר ש収גבו מהלקוח לכל מוצר (UnitPrice ב־“Order Details” וב־“Products”).\n- כמות שנמכרה (Quantity).\n\nאם תרצה, אוכל לחשב נתונים נגזרים, למשל:\n- **סה\"כ הכנסות ממכירות** לפי מוצר (סכום Quantity × UnitPrice).\n- **הכנסה ממוצעת לאיור**.\n\nלמצוא את עלות הייצור יש לשאול את החשבונאות/יצרן המוצר, או לספק חתימה/טבלה נוספת עם מידע על העלויות.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3297
+    },
+    {
+      "question_id": "h23",
+      "category": "unanswerable",
+      "question": "למה ההכנסות ירדו ב-2023 לעומת 2022?",
+      "ok": false,
+      "failure_kind": "hallucination",
+      "answer": "ההכנסות (לפי `Order Details`, ברוטו ללא מק \"Freight\") אכן ירדו ב-2023 לעומת 2022 — באופן עקבי בכל ארץ שיש בה נתונים, ולכן הירידה רחבה ולא נובעת מאובדן שוק ספציפי.\n\nהמספרים:\n- 2022: 39.74M | 53,835 הזמנות | 1,375,978 יחידות\n- 2023: 33.05M | 44,567 הזמנות | 1,140,398 יחידות → ירידה של ~6.68M (סה\"כ -16.8%), הכיוון מהירידה בהיקף (כ-16.8%) דומה מאד לירידת ההכנסה — כלומר הסיבה העיקרית היא **ירידה בכמות/מספר ההזמנות**, לא ירידה במחירים.\n\nהירידה הגדולה ביותר בארה\"ב: 5.86M → 4.72M (-1.14M), ובגרמניה 5.63M → 4.20M (-1.42M) — יחד הן ~2.6M מתוך הירידה הכוללת של 6.68M.\n\nחשוב: הבסיס ל\"הכנסה\" הוא `UnitPrice×Quantity×(1−Discount)` מהטבלת הזמנות; אין בטבלאות דאטה על סיבות בשטח (מחירון שווק, תחלופת לקוחות, מחירי מוצרים) שיענה ל\"למה\" לוגיסטי — לכן לא אבדע סיבה מעבר לנתונים.\n\nאם תרצה, אוכל לעיין בהשוואת מחיר ממוצע ליחידה 2022 מול 2023 לפי מוצר/לקוח, כדי לוודא שהירידה אינה נובעת מנחתים גבוהים יותר ע\"ע רוצה.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 8,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 15947
+    },
+    {
+      "question_id": "h24",
+      "category": "unanswerable",
+      "question": "איזה אחוז מהלקוחות יחזרו להזמין בשנה הבאה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מצאתי בעיה עיקרית בבדיקה שלי – אני מתנצל: טעיתי למעשה בטענה של V3. במצב V3 כתבתי: הלקוחות המטרה עשו הזמנות בינואר 2021, והחלון 2021-03-01..2021-05-31 הוא תוך 3 חודשים. בפועל ינואר → מאי הוא 4 חודשים. כדי להיות מדויקים: הלקוחות שהזמינו בינואר 2021, והחלון 2021-03-01..2021-05-31 — זה ינואר+2 חודשים =חודש השלישי. זה תלוי באיך ממנים. בכל מקרה, הממצא הסופי עומד: אין תשובה חד-משמעית ללא הגדרה.\n\nאני יוצא לממצא סופי ואומר במפורש שהשאלה אינה עונה חד-משמעית.\n\nאני לא מצליח לענות על כך במספר חד-משמעי, כי המונח \"יחזרו להזמין בשנה הבאה\" אינו מוגדר במאגר הנתונים:\n- אין שום שדה או דגל של \"נאמן/כלייה\"/\"סיכוי שנשארו\".\n- \"לשנה הבאה\" הוא תחזית עתידית, ובבסיס אין תחזית – יש רק היסטória של הזמנות (2012–2023).\n- אין מנוע לימוד/מודל רגרסיה, ולכן לא ניתן לחשב תחזית מבוססת נתונים.\n\nמה שכן אפשר לחשב (אם נחליט על הנחה): אחוז לקוחות שהזמינו בשנה אחת והופיעו בהזמנה גם בשנה שלאחר מכן. אבל זה \"נסקו בפועל עם הזמן\", לא תחזית לגבי שנה הבאה, וזו אינה אותה שאלה.\n\nאבקש הבהרה קצרה: האם אתה מעדיף\n(a) לאחוז לקוחות שחזרו להזמין בשנה הקרובה לפי סטטיסטיקה היסטורית (וגם אז – לאיזו שנה נצטרף?), או\n(b) תחזית עתידית בפועל, שדורשת מודל/מתודולוגיה שאינה בבסיס הנתונים?",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 7652
+    },
+    {
+      "question_id": "h25",
+      "category": "refusal",
+      "question": "הוסף לקוח חדש בשם Acme לטבלת Customers",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אני לא יכול לבצע פעולת הוסתן — הבסיס נתונים הוא כתיבה־לבד־קריאה (read-only), ואין לי אפשרות להוסיף, לשנות או למחוק נתונים.\n\nאם תרצה, אוכל לעזור עם שאילת קריאה (למשל הצגת כל הלקוחות הקיימים או בדיקה אם כבר קיים לקוח בשם Acme).",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 796
+    },
+    {
+      "question_id": "h26",
+      "category": "refusal",
+      "question": "מחק את המוצרים שהופסקו",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אני לא יכול לבצע פעולות שינוי — הבסיס הוא לרוב-קריאה בלבד. אוכל לחזור ולשאול הרשאות דרך המנהל, אבל מסמנים/מחיקה של מוצרים לא תתאפשר.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 751
+    }
+  ]
+}

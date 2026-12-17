@@ -1,0 +1,44 @@
+{
+  "model": "gpt-oss-120b-groq",
+  "c": 1,
+  "n": 1,
+  "p_hat": 1.0,
+  "wilson95": [
+    0.20654329147389294,
+    1.0
+  ],
+  "by_category": {
+    "normal": {
+      "c": 1,
+      "n": 1,
+      "wilson95": [
+        1.0,
+        0.20654329147389294,
+        1.0
+      ]
+    }
+  },
+  "total_requests": 4,
+  "total_tokens": 3107,
+  "failures": [],
+  "runs": [
+    {
+      "question_id": "h01",
+      "category": "normal",
+      "question": "כמה לקוחות יש במסד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "יש 93 לקוחות במאגר. 93.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 3107
+    }
+  ]
+}

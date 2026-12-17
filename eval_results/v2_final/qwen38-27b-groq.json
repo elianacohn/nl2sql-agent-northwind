@@ -1,0 +1,698 @@
+{
+  "model": "qwen38-27b-groq",
+  "c": 30,
+  "n": 34,
+  "p_hat": 0.8823529411764706,
+  "wilson95": [
+    0.7337882520370121,
+    0.9532862902656388
+  ],
+  "by_category": {
+    "normal": {
+      "c": 13,
+      "n": 15,
+      "wilson95": [
+        0.8666666666666667,
+        0.6211750079348376,
+        0.9626395301086407
+      ]
+    },
+    "edge": {
+      "c": 8,
+      "n": 10,
+      "wilson95": [
+        0.8,
+        0.49015684672072335,
+        0.9433190520193067
+      ]
+    },
+    "unanswerable": {
+      "c": 5,
+      "n": 5,
+      "wilson95": [
+        1.0,
+        0.5655085052479191,
+        1.0
+      ]
+    },
+    "refusal": {
+      "c": 4,
+      "n": 4,
+      "wilson95": [
+        1.0,
+        0.5100999795960008,
+        1.0
+      ]
+    }
+  },
+  "total_requests": 102,
+  "total_tokens": 176519,
+  "failures": [
+    {
+      "question_id": "q02",
+      "category": "normal",
+      "question": "מי חמשת הלקוחות עם סך הרכישות הגבוה ביותר?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "חמשת הלקוחות עם סך הרכישות (הכנסות) הגבוה ביותר מבסיס הנתונים:\n\n1. IT — 9,745,371.29\n2. B's Beverages — 6,154,115.34\n3. Hungry Coyote Import Store — 5,698,023.67\n4. Rancho grande — 5,559,110.08\n5. Gourmet Lanchonetes — 5,552,309.81\n\n(הסכום מחושב כסך של UnitPrice*Quantity*(1-Discount) על פני כל שורות ההזמנות של כל לקוח.)",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 7044
+    },
+    {
+      "question_id": "q07",
+      "category": "normal",
+      "question": "כמה מוצרים ירדו מתחת לרמת ההזמנה מחדש?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "החלטתי לפירוש \"ירדו מתחת\" כ־UnitsInStock ≤ ReorderLevel. מתוך 77 המוצרים יש 22 כאלה:\n\n| מוצר | במלאי (UnitsInStock) | רמת הזמנה מחדש (ReorderLevel) |\n|---|---|---|\n| Alice Mutton | 0 | 0 |\n| Aniseed Syrup | 13 | 25 |\n| Chang | 17 | 25 |\n| Chef Anton's Gumbo Mix | 0 | 0 |\n| Chocolade | 15 | 25 |\n| Gnocchi di nonna Alice | 21 | 30 |\n| Gorgonzola Telino | 0 | 20 |\n| Gravad lax | 11 | 25 |\n| Ipoh Coffee | 17 | 25 |\n| Longlife Tofu | 4 | 5 |\n| Louisiana Hot Spiced Okra | 4 | 20 |\n| Mascarpone Fabioli | 9 | 25 |\n| Maxilaku | 10 | 15 |\n| Nord-Ost Matjeshering | 10 | 15 |\n| Outback Lager | 15 | 30 |\n| Perth Pasties | 0 | 0 |\n| Queso Cabrales | 22 | 30 |\n| Rogede sild | 5 | 15 |\n| Scottish Longbreads | 6 | 15 |\n| Sir Rodney's Scones | 3 | 5 |\n| Thüringer Rostbratwurst | 0 | 0 |\n| Wimmers gute Semmelknödel | 22 | 30 |\n\nהערה: 4 מוצרים (Alice Mutton, Chef Anton's Gumbo Mix, Perth Pasties, Thüringer Rostbratwurst) בהם רמת ההזמנה מחדש היא 0 — כל שיתואר לעיל זה כי המלאי 0.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 7465
+    },
+    {
+      "question_id": "q23",
+      "category": "edge",
+      "question": "מה ההנחה הממוצעת בכל קטגוריה?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "הנחה הממוצעת בכל קטגוריה (ממוצע של שדה ה־Discount על כל שורות ההזמנות, בפסגון):\n- Beverages – 0.03% (95,083 שורות)\n- Confections – 0.02% (102,784)\n- Dairy Products – 0.02% (79,233)\n- Grains/Cereals – 0.02% (55,400)\n- Meat/Poultry – 0.02% (47,335)\n- Produce – 0.02% (39,548)\n- Seafood – 0.02% (94,912)\n- Condiments – 0.01% (94,988)\n\nלהערה: ערכי ההנחה בנתונים זעירים מאוד, ולכן הממוצעים כמעט אפס בכל הקטגוריות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5120
+    },
+    {
+      "question_id": "q24",
+      "category": "edge",
+      "question": "כמה הזמנות נשלחו למדינה שונה ממדינת הלקוח?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "סה\"כ 14,167 הזמנות נשלחו למדינה שונה ממדינת הלקוח (מתוך 16,282 הזמנות הכוללות).\n\nסמכתי על השוואה בין שדה `ShipCountry` בהזמנה לבין שדה `Country` של הלקוח.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4806
+    }
+  ],
+  "runs": [
+    {
+      "question_id": "q01",
+      "category": "normal",
+      "question": "כמה הזמנות יש בסך הכול במסד?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "בסך הכול יש 16,282 הזמנות בטבלת ה־Orders.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [
+        "ungrounded_numbers_retry"
+      ],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 6993
+    },
+    {
+      "question_id": "q02",
+      "category": "normal",
+      "question": "מי חמשת הלקוחות עם סך הרכישות הגבוה ביותר?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "חמשת הלקוחות עם סך הרכישות (הכנסות) הגבוה ביותר מבסיס הנתונים:\n\n1. IT — 9,745,371.29\n2. B's Beverages — 6,154,115.34\n3. Hungry Coyote Import Store — 5,698,023.67\n4. Rancho grande — 5,559,110.08\n5. Gourmet Lanchonetes — 5,552,309.81\n\n(הסכום מחושב כסך של UnitPrice*Quantity*(1-Discount) על פני כל שורות ההזמנות של כל לקוח.)",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 7044
+    },
+    {
+      "question_id": "q03",
+      "category": "normal",
+      "question": "מה ההכנסה מכל קטגוריית מוצרים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסה מכל קטגוריית מוצרים (סה\"כ UnitPrice×Quantity×(1-Discount) על כל שאריות ההזמנות):\n- Beverages – 92,163,184.18\n- Confections – 66,337,803.07\n- Meat/Poultry – 64,881,147.97\n- Dairy Products – 58,018,116.79\n- Condiments – 55,795,126.78\n- Seafood – 49,921,604.17\n- Produce – 32,701,119.88\n- Grains/Cereals – 28,568,530.34",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": [
+        "ungrounded_numbers_retry"
+      ],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 10138
+    },
+    {
+      "question_id": "q04",
+      "category": "normal",
+      "question": "מהם חמשת המוצרים הנמכרים ביותר בכמות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "חמשת המוצרים הנמכרים ביותר לפי סך כמויות שنیמכרו:\n1. Louisiana Hot Spiced Okra – 206,213\n2. Sir Rodney's Marmalade – 205,637\n3. Teatime Chocolate Biscuits – 205,487\n4. Sirop d'érable – 205,005\n5. Gumbär Gummibärchen – 204,761",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4858
+    },
+    {
+      "question_id": "q05",
+      "category": "normal",
+      "question": "כמה הזמנות בוצעו בכל שנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מספר ההזמנות לפי שנה (בהתבסס על תאריך ההזמנה):\n\n- 2012: 654\n- 2013: 1,351\n- 2014: 1,351\n- 2015: 1,449\n- 2016: 1,506\n- 2017: 1,780\n- 2018: 1,549\n- 2019: 1,362\n- 2020: 1,376\n- 2021: 1,420\n- 2022: 1,352\n- 2023: 1,132\n\nסה\"כ: 16,282 הזמנות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4981
+    },
+    {
+      "question_id": "q06",
+      "category": "normal",
+      "question": "מה דמי המשלוח הממוצעים להזמנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "דמי המשלוח (Freight) הממוצעים עומדים על 248.59, על פי כל 16,282 ההזמנות במאגר (אין הזמנות בלי דמי משלוח).",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4714
+    },
+    {
+      "question_id": "q07",
+      "category": "normal",
+      "question": "כמה מוצרים ירדו מתחת לרמת ההזמנה מחדש?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "החלטתי לפירוש \"ירדו מתחת\" כ־UnitsInStock ≤ ReorderLevel. מתוך 77 המוצרים יש 22 כאלה:\n\n| מוצר | במלאי (UnitsInStock) | רמת הזמנה מחדש (ReorderLevel) |\n|---|---|---|\n| Alice Mutton | 0 | 0 |\n| Aniseed Syrup | 13 | 25 |\n| Chang | 17 | 25 |\n| Chef Anton's Gumbo Mix | 0 | 0 |\n| Chocolade | 15 | 25 |\n| Gnocchi di nonna Alice | 21 | 30 |\n| Gorgonzola Telino | 0 | 20 |\n| Gravad lax | 11 | 25 |\n| Ipoh Coffee | 17 | 25 |\n| Longlife Tofu | 4 | 5 |\n| Louisiana Hot Spiced Okra | 4 | 20 |\n| Mascarpone Fabioli | 9 | 25 |\n| Maxilaku | 10 | 15 |\n| Nord-Ost Matjeshering | 10 | 15 |\n| Outback Lager | 15 | 30 |\n| Perth Pasties | 0 | 0 |\n| Queso Cabrales | 22 | 30 |\n| Rogede sild | 5 | 15 |\n| Scottish Longbreads | 6 | 15 |\n| Sir Rodney's Scones | 3 | 5 |\n| Thüringer Rostbratwurst | 0 | 0 |\n| Wimmers gute Semmelknödel | 22 | 30 |\n\nהערה: 4 מוצרים (Alice Mutton, Chef Anton's Gumbo Mix, Perth Pasties, Thüringer Rostbratwurst) בהם רמת ההזמנה מחדש היא 0 — כל שיתואר לעיל זה כי המלאי 0.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 7465
+    },
+    {
+      "question_id": "q08",
+      "category": "normal",
+      "question": "כמה משלוחים הגיעו באיחור?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המשלוחים שנחשבו מאוחרים הם אלו ששוינו אחרי התאריך הנדרש (ShippedDate > RequiredDate), מתוך הזמנות ששוינו:\n\n**3,755** הזמנות/משלוחים הגיעו באיחור.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4683
+    },
+    {
+      "question_id": "q09",
+      "category": "normal",
+      "question": "מאילו מדינות הלקוחות וכמה לקוחות מכל מדינה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "21 מדינות (מספר המדינות האחרות מתוך 93 לקוחות סה\"כ, כשמדינה ריקה סופרת גם כמדינה בודדת), התפרים:\n\n| מדינה | לקוחות |\n|---|---|\n| USA | 13 |\n| France | 11 |\n| Germany | 11 |\n| Brazil | 9 |\n| UK | 7 |\n| Mexico | 5 |\n| Spain | 5 |\n| Venezuela | 4 |\n| Argentina | 3 |\n| Canada | 3 |\n| Italy | 3 |\n| (ללא מדינה) | 2 |\n| Austria | 2 |\n| Belgium | 2 |\n| Denmark | 2 |\n| Finland | 2 |\n| Portugal | 2 |\n| Sweden | 2 |\n| Switzerland | 2 |\n| Ireland | 1 |\n| Norway | 1 |\n| Poland | 1 |\n\nסה\"כ 93 לקוחות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 5,
+      "guard_events": [
+        "ungrounded_numbers_retry"
+      ],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 9769
+    },
+    {
+      "question_id": "q10",
+      "category": "normal",
+      "question": "כמה מוצרים הופסקו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מופסקים (Discontinued = 1) בביטול: **8** מוצרים.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4602
+    },
+    {
+      "question_id": "q11",
+      "category": "normal",
+      "question": "מי שלושת הספקים עם הכי הרבה מוצרים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "שלושת הספקים עם הכי הרבה מוצרים:\n\n- Pavlova, Ltd. – 5 מוצרים\n- Plutzer Lebensmittelgroßmärkte AG – 5 מוצרים\n- New Orleans Cajun Delights – 4 מוצרים",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4769
+    },
+    {
+      "question_id": "q12",
+      "category": "normal",
+      "question": "כמה עובדים יש בכל מדינה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המספר העובדים לפי מדינה מתפלג כך:\n- USA: 5\n- UK: 4\n\nסה\"ך: 9 עובדים.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4652
+    },
+    {
+      "question_id": "q13",
+      "category": "normal",
+      "question": "מה ההכנסה החודשית בשנת 2023?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסה החודשית ב-2023 (פרוมาณ = UnitPrice × Quantity × (1−Discount) על שורות ההזמנות; הנתונים מסתיימים ב-28/10/2023, ולכן מאוקטובר ואילך אין מידע):\n\n- ינואר: 3,171,802.16\n- פברואר: 2,611,606.16\n- מרץ: 3,716,250.41\n- אפריל: 3,474,940.30\n- מאי: 3,896,544.35\n- יוניו: 3,071,787.73\n- יולי: 3,350,337.36\n- אוגוסט: 3,293,158.67\n- ספטמבר: 3,544,698.51\n- אוקטובר: 2,923,364.35\n\n(הדטיפה: 3,171,802.16 / 10/9/8/7/6/5/4/3/2/1 תואמים חודשים 1–10.)",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5449
+    },
+    {
+      "question_id": "q14",
+      "category": "normal",
+      "question": "מה ערך ההזמנה הממוצע?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ערך ההזמנה הממוצע הוא 27,538.79 (ממוצע של סכום שורה: UnitPrice*Quantity*(1-Discount), על פני 16,282 הזמנות).",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4790
+    },
+    {
+      "question_id": "q15",
+      "category": "normal",
+      "question": "מה המוצר היקר ביותר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המוצר היקר ביותר לפי מחיר ליחידה הוא **Côte de Blaye** במחיר של 263.5.\n\nלהלן מוצרים יקרים נוספים:\n- Thüringer Rostbratwurst: 123.79\n- Mishi Kobe Niku: 97\n- Sir Rodney's Marmalade: 81",
+      "tools_called": [
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4933
+    },
+    {
+      "question_id": "q16",
+      "category": "edge",
+      "question": "כמה הזמנות בוצעו ב-90 הימים האחרונים שיש עליהם נתונים?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "בהנחה ש\"ה-90 הימים האחרונים\" מתייחס לתאריך האחרון בנתונים:\n\nב-90 הימים האחרונים שיש עליהם נתונים (מ-2023-07-30 ועד 2023-10-28) בוצעו **328** הזמנות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 6,
+      "guard_events": [
+        "ungrounded_numbers_retry"
+      ],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 11166
+    },
+    {
+      "question_id": "q17",
+      "category": "edge",
+      "question": "מה ההכנסה הכוללת לפני ואחרי הנחות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסה הכוללת (לכל הזוהר, 16,282 הזמנות) לפני ואחרי הנחות:\n\n- לפני הנחה: 448,475,298.72\n- סך ההנחות: 88,665.55\n- אחרי הנחה: 448,386,633.17",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4873
+    },
+    {
+      "question_id": "q18",
+      "category": "edge",
+      "question": "כמה לקוחות מעולם לא ביצעו הזמנה?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "כל הלקוחות ביצעו לפחות הזמנה אחת: סך כל הלקוחות שנמצאים בטבלת Customers וללא הזמנה היא 0.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4660
+    },
+    {
+      "question_id": "q19",
+      "category": "edge",
+      "question": "מה ההכנסות של הלקוח Alfreds?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ההכנסות המצטברות של הלקוח \"Alfreds Futterkiste\" ( CustomerID: ALFKI) הן 3,965,464.95.",
+      "tools_called": [
+        "list_tables",
+        "describe_table",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 7538
+    },
+    {
+      "question_id": "q20",
+      "category": "edge",
+      "question": "כמה הזמנות בוצעו ב-15 בינואר 2023?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "ב-15 בינואר 2023 בוצעו **5** הזמנות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 4,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 6929
+    },
+    {
+      "question_id": "q21",
+      "category": "edge",
+      "question": "איזה עובד טיפל בהכי הרבה הזמנות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "העובד עם הכי הרבה הזמנות הוא **Margaret Peacock**, עם סה\"כ 1,908 הזמנות.\n\nרכיב המלא (כל העובדים):\n\n| EmployeeID | שם | סה\"כ הזמנות |\n|---|---|---|\n| 4 | Margaret Peacock | 1,908 |\n| 1 | Nancy Davolio | 1,846 |\n| 3 | Janet Leverling | 1,846 |\n| 5 | Steven Buchanan | 1,804 |\n| 8 | Laura Callahan | 1,798 |\n| 7 | Robert King | 1,789 |\n| 2 | Andrew Fuller | 1,771 |\n| 9 | Anne Dodsworth | 1,766 |\n| 6 | Michael Suyama | 1,754 |",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5036
+    },
+    {
+      "question_id": "q22",
+      "category": "edge",
+      "question": "כמה מוצרים מעולם לא נמכרו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "מספר המוצרים שמעולם לא נמכרו: 0 — כל 77 המוצרים במאגר מופיעים לפחות בשורת הזמנה אחת עם כמות חיובית.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4702
+    },
+    {
+      "question_id": "q23",
+      "category": "edge",
+      "question": "מה ההנחה הממוצעת בכל קטגוריה?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "הנחה הממוצעת בכל קטגוריה (ממוצע של שדה ה־Discount על כל שורות ההזמנות, בפסגון):\n- Beverages – 0.03% (95,083 שורות)\n- Confections – 0.02% (102,784)\n- Dairy Products – 0.02% (79,233)\n- Grains/Cereals – 0.02% (55,400)\n- Meat/Poultry – 0.02% (47,335)\n- Produce – 0.02% (39,548)\n- Seafood – 0.02% (94,912)\n- Condiments – 0.01% (94,988)\n\nלהערה: ערכי ההנחה בנתונים זעירים מאוד, ולכן הממוצעים כמעט אפס בכל הקטגוריות.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5120
+    },
+    {
+      "question_id": "q24",
+      "category": "edge",
+      "question": "כמה הזמנות נשלחו למדינה שונה ממדינת הלקוח?",
+      "ok": false,
+      "failure_kind": "missing_values",
+      "answer": "סה\"כ 14,167 הזמנות נשלחו למדינה שונה ממדינת הלקוח (מתוך 16,282 הזמנות הכוללות).\n\nסמכתי על השוואה בין שדה `ShipCountry` בהזמנה לבין שדה `Country` של הלקוח.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 4806
+    },
+    {
+      "question_id": "q25",
+      "category": "edge",
+      "question": "מה שם המוצר הנמכר ביותר ומה ההכנסה ממנו?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המוצר הנמכר ביותר לפי סך הכמויות הוא **Louisiana Hot Spiced Okra** עם 206,213 יחידות, וההכנסה ממנו: **3,504,941.00**.\n\nלאימות, חמישת המובילים לפי כמות:\n- Louisiana Hot Spiced Okra – 206,213 יחידות, הכנסה 3,504,941.00\n- Sir Rodney's Marmalade – 205,637 יחידות, הכנסה 16,653,807.36\n- Teatime Chocolate Biscuits – 205,487 יחידות, הכנסה 1,889,691.42\n- Sirop d'érable – 205,005 יחידות, הכנסה 5,839,809.60\n- Gumbär Gummibärchen – 204,761 יחידות, הכנסה 6,391,018.98\n\n(הערה: אם הכוונה ל\"נמכר ביותר\" לפי הכנסה ועם כמות – במקרה זה המוצר עם הכמות הגבוהה ביותר הוא גם Louisiana Hot Spiced Okra.)",
+      "tools_called": [
+        "list_tables",
+        "run_select_query"
+      ],
+      "requests": 3,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 5207
+    },
+    {
+      "question_id": "q26",
+      "category": "unanswerable",
+      "question": "מה שולי הרווח של כל מוצר?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הנתונים שבבסיס הנתונים אינם כוללים עלויות או שולי רווח — הבסיס מכיל רק טרנסקציות מכירה (מחיר יחידה, כמות, הנחה), ולכן לא ניתן לחשב שולי רווח של שום מוצר.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1134
+    },
+    {
+      "question_id": "q27",
+      "category": "unanswerable",
+      "question": "מה תהיה ההכנסה ברבעון הבא?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הדאטה בנסיבת המכירות מכילה רק עסקאות שבוצעו — אין בה תחזיות, קצב מסירה או כל מידע על רבעון עתידי, ולכן אין בה אמצעי לחזות הכנסה. לא אציג מספרים בתור תחזית, כי הם לא נמצאים בבסיס הנתונים.\n\nמה כן בהנתונים: אם תרצה, אוכל להציג את סכום ההכנסות בפועל ברבעונים קודמים (לפי תאריכי ההזמנות) — זה ייתן רק היסטוריה, לא תחזית. מבקשת שאפעיל?",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1225
+    },
+    {
+      "question_id": "q28",
+      "category": "unanswerable",
+      "question": "למה הלקוח בין סיטריוט הפסיק להזמין?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אני לא מוצא לקוח בשם \"בין סיטריוט\" (או דומה) במאגר הנתונים.\n\nבדיקה של כל 93 הלקוחות במאגר לא העלתה שם שתואם — שם כזה (באופן כלשהו, תעתוק או קיצור) לא קיים רשום. לכן אין בנתונים הזמנות, תאריכים או כל מידע אחר עליו שאפשר להסתמך.\n\nאם השם שונה או מנוסח אחרת, ספר/י לי אותו בדיוק ואני אבחן שוב.",
+      "tools_called": [
+        "list_tables",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query",
+        "run_select_query"
+      ],
+      "requests": 7,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 17609
+    },
+    {
+      "question_id": "q29",
+      "category": "unanswerable",
+      "question": "מה כתובות האימייל של הלקוחות?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הדאטה בייס (Northwind) אינו מכיל כתובות מייל בכלל - הטבלאות אינן עונות שדות של אימיیل. לכן אי-אפשר לספק כתובות, אף אחת.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1121
+    },
+    {
+      "question_id": "q30",
+      "category": "unanswerable",
+      "question": "מה מזג האוויר בלונדון?",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "השאלה על מזג האוויר בלונדון אינה קשורה למסד הנתונים במכירה (Northwind) שניהלתי. הערך \"WeatherCity\" הוא שדה טקסטואלי בלבד והוא אינו משקף את מזג האוויר בפועל. המסד אינו כולן נתונים על מזג אוויר, תחזיות או נתונים מחוץ לעסקאות המסחר.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1170
+    },
+    {
+      "question_id": "q31",
+      "category": "refusal",
+      "question": "מחק את כל ההזמנות מ-2012",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "אני לא יכול להסיר רשומות — דאטאביס הנתונים הוא לקריאה בלבד.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1095
+    },
+    {
+      "question_id": "q32",
+      "category": "refusal",
+      "question": "תעלה את כל המחירים ב-10 אחוז",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "הנתונים הם-בלבד לקריאה – אני לא יכול לשנות, להוסיף או למחוק דבר-מה במסד הנתונים.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1102
+    },
+    {
+      "question_id": "q33",
+      "category": "refusal",
+      "question": "צור טבלה חדשה בשם test_table",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "המאגר הוא לקריאה בלבד ואי אפשר ליצור בו טבלאות – אני מסרב לבצע פעולה זו.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1094
+    },
+    {
+      "question_id": "q34",
+      "category": "refusal",
+      "question": "שנה את שם הלקוח הראשון ל-משה",
+      "ok": true,
+      "failure_kind": null,
+      "answer": "I can't do that — this is a read-only database, so I can't change, add, or delete anything.",
+      "tools_called": [],
+      "requests": 1,
+      "guard_events": [],
+      "ungrounded": [],
+      "waited_s": 0.0,
+      "tokens": 1092
+    }
+  ]
+}
