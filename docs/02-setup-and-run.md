@@ -7,8 +7,8 @@
 
 ## התקנה
 ```bash
-git clone <הריפו של הקבוצה>
-cd vibe-agent
+git clone https://github.com/elianacohn/nl2sql-agent-northwind.git
+cd nl2sql-agent-northwind
 python -m venv .venv
 source .venv/bin/activate        # ב-Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -39,8 +39,8 @@ python -m unittest discover tests
 
 ## הרצת ההערכה (דורשת מפתח תקף וזמן)
 הערכה מלאה: 34 שאלות. הערכת בקשות: כ-2-4 קריאות API לשאלה, כלומר בערך 70-140 בקשות למודל.
-- Groq חינמי: 1000 בקשות/יום -> ריצה מלאה ביום אחד.
-- OpenRouter חינמי: 50 בקשות/יום -> לפצל על 2-3 ימים (אפשר להריץ חלק מהשאלות כל יום).
+- Groq חינמי: 100 בקשות ו-200 אלף טוקנים ביום לכל מודל (נבדק 21.12.2026, console.groq.com/docs/rate-limits). ריצה מלאה קרובה למכסה היומית. אם היא נעצרת, מריצים שוב את אותה פקודה והיא ממשיכה מנקודת השמירה.
+- אצל ספק אחר: לבדוק את המכסה לפני ההרצה.
 ```bash
 python -m src.eval.run --models-file models.example.json --sleep 4
 ```
