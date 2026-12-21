@@ -3,4 +3,5 @@
 __pycache__/
 *.pyc
 data/northwind.db
+data/decisions.log
 .DS_Store
