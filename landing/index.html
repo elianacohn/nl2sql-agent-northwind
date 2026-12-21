@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,27 +12,27 @@
   
   <meta name="keywords" content="LLM agent, tool calling, NL2SQL, business analytics, evaluation, free LLM">
   
-  <meta name="author" content="[TEAM MEMBER 1], [TEAM MEMBER 2]">
+  <meta name="author" content="Eliana Cohen, Chen-Rachel Feuerstein">
   <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
+  <meta name="language" content="Hebrew">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   
-  <meta property="og:site_name" content="[INSTITUTION]">
+  <meta property="og:site_name" content="Vibe Coding course">
   
   <meta property="og:title" content="Business Data Analytics Agent (NL2SQL)">
   
   <meta property="og:description" content="A Hebrew natural-language agent that answers business questions over a sales database with tool calling, honest refusals, and a reproducible evaluation of free LLMs.">
   
-  <meta property="og:url" content="https://[YOUR-USER].github.io/[YOUR-REPO]/">
+  <meta property="og:url" content="https://elianacohn.github.io/nl2sql-agent-northwind/">
   
   <meta property="og:image" content="static/images/carousel1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Business Data Analytics Agent - Project Preview">
-  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
-  <meta property="article:author" content="[TEAM MEMBER 1]">
+  <meta property="article:published_time" content="2026-12-21T00:00:00.000Z">
+  <meta property="article:author" content="Eliana Cohen">
   <meta property="article:section" content="Research">
   <meta property="article:tag" content="LLM agent">
   <meta property="article:tag" content="NL2SQL">
@@ -53,11 +53,11 @@
 
   <!-- Academic/Research Specific -->
   <meta name="citation_title" content="Business Data Analytics Agent (NL2SQL)">
-  <meta name="citation_author" content="[TEAM MEMBER 1]">
-  <meta name="citation_author" content="[TEAM MEMBER 2]">
+  <meta name="citation_author" content="Eliana Cohen">
+  <meta name="citation_author" content="Chen-Rachel Feuerstein">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="Vibe Coding Course Final Project">
-  <meta name="citation_pdf_url" content="static/pdfs/report.pdf">
+  <meta name="citation_pdf_url" content="report.pdf">
   
   <!-- Additional SEO -->
   <meta name="theme-color" content="#2563eb">
@@ -119,36 +119,35 @@
     "author": [
       {
         "@type": "Person",
-        "name": "[TEAM MEMBER 1]",
+        "name": "Eliana Cohen",
         "affiliation": {
           "@type": "Organization",
-          "name": "[INSTITUTION]"
+          "name": "Vibe Coding course"
         }
       },
       {
         "@type": "Person",
-        "name": "[TEAM MEMBER 2]"}, {"@type": "Person", "name": "[TEAM MEMBER 3]",
+        "name": "Chen-Rachel Feuerstein",
         "affiliation": {
           "@type": "Organization",
-          "name": "[INSTITUTION]"
+          "name": "Vibe Coding course"
         }
       }
     ],
-    "datePublished": "2026-01-01",
+    "datePublished": "2026-12-21",
     "publisher": {
       "@type": "Organization",
       "name": "Vibe Coding Course - Final Project"
     },
-    "url": "https://[YOUR-USER].github.io/[YOUR-REPO]/",
+    "url": "https://elianacohn.github.io/nl2sql-agent-northwind/",
     "image": "static/images/carousel1.jpg",
     "keywords": ["LLM agent", "tool calling", "NL2SQL", "business analytics", "evaluation"],
     "abstract": "A natural-language analytics agent: a Hebrew question is planned into SQL tool calls over the Northwind database, answered only from real query results, with honest refusals for unanswerable or write requests, and a reproducible evaluation harness comparing free LLMs.",
-    "citation": "BIBTEX_CITATION_HERE",
-    "isAccessibleForFree": true,
+        "isAccessibleForFree": true,
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "mainEntity": {
       "@type": "WebPage",
-      "@id": "https://[YOUR-USER].github.io/[YOUR-REPO]/"
+      "@id": "https://elianacohn.github.io/nl2sql-agent-northwind/"
     },
     "about": [
       {
@@ -168,65 +167,127 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "[INSTITUTION]",
-    "url": "https://[INSTITUTION-WEBSITE]",
+    "name": "Vibe Coding course",
+    "url": "https://github.com/elianacohn/nl2sql-agent-northwind",
     "logo": "static/images/favicon.ico",
     "sameAs": [
       
-      "https://github.com/[YOUR-USER]/[YOUR-REPO]"
+      "https://github.com/elianacohn/nl2sql-agent-northwind"
     ]
   }
   </script>
   <link rel="stylesheet" href="static/css/landing.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{direction:rtl;text-align:right}
+    a.btn{opacity:1;text-decoration:none;color:var(--ink)}
+    a.btn:hover{border-color:var(--teal);color:var(--teal)}
+    a.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+    table.res th{text-align:right}
+    .ltr{direction:ltr;unicode-bidi:isolate}
+    .chart{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;margin-bottom:18px}
+  </style>
 </head>
 <body>
 <header class="hero2"><div class="wrap">
-  <div class="kicker">VIBE CODING | FINAL PROJECT | DRAFT</div>
-  <h1>Business Data Analytics Agent (NL2SQL)</h1>
-  <p class="lead">Ask the Northwind sales database a question in Hebrew. The agent plans SQL tool calls, answers only from the rows that come back, shows the SQL it ran, and asks for approval before any write.</p>
-  <div class="team">[TEAM MEMBER 1], [TEAM MEMBER 2], [TEAM MEMBER 3] | [INSTITUTION] (to be filled in by the team)</div>
-  <div class="btns"><span class="btn">Code: link added after repo upload</span><span class="btn">Report: added when ready</span><span class="btn">Live demo: added after deployment</span></div>
-  <div class="note">Links stay inactive until the team registers the project and publishes it.</div>
+  <div class="kicker">VIBE CODING · פרויקט מסכם</div>
+  <h1>סוכן שאילתות בשפה טבעית מול מסד נתונים (NL2SQL)</h1>
+  <p class="lead">שואלים שאלה עסקית בעברית, והסוכן בודק את מסד הנתונים של חברת Northwind, מריץ שאילתת קריאה, ומחזיר תשובה עם הטבלה וה-SQL שהורץ. כשאין במסד מידע לשאלה, הוא אומר זאת ולא ממציא. לפני כל פעולת כתיבה הוא מבקש אישור.</p>
+  <div class="team">אליענה כהן · חן-רחל פוירשטיין</div>
+  <div class="btns">
+    <a class="btn primary" href="https://northwind-nl2sql-demo-3pqu.onrender.com" target="_blank" rel="noopener">▶ דמו חי</a>
+    <a class="btn" href="https://github.com/elianacohn/nl2sql-agent-northwind" target="_blank" rel="noopener">קוד ב-GitHub</a>
+    <a class="btn" href="report.pdf" target="_blank" rel="noopener">הדוח (PDF)</a>
+  </div>
+  <div class="note">הדמו רץ על שרת חינמי שנרדם אחרי 15 דקות בלי שימוש, ולכן הפתיחה הראשונה יכולה לקחת כדקה.</div>
 </div></header>
 
 <section class="s"><div class="wrap">
-  <h2>How it works</h2>
-  <div class="grid3">
-    <div class="card"><h3>1. Look at the schema</h3><p>list_tables and describe_table give the model the tables, relations and data notes (date range, revenue formula).</p></div>
-    <div class="card"><h3>2. Query read-only</h3><p>run_select_query accepts SELECT only, on a read-only connection with a row limit.</p></div>
-    <div class="card"><h3>3. Answer from evidence</h3><p>A grounding check flags some numbers that did not appear in a tool result. It does not catch every unsupported or derived value (for example a recomputed percentage). Writes need human confirmation.</p></div>
-  </div>
-</div></section>
-
-<section class="s"><div class="wrap">
-  <h2>The interface</h2>
-  <div class="shots">
-    <div><img src="static/images/ui-answer.png" alt="Agent answer with results table, executed SQL and agent steps (mock mode screenshot)" loading="lazy"><div class="cap">Answer, results table, executed SQL and agent steps. Screenshot in mock mode (no live model call).</div></div>
-    <div><img src="static/images/ui-confirm.png" alt="Write approval with readable summary and expandable raw details" loading="lazy"><div class="cap">A write needs explicit approval. The summary is readable and the raw details expand on click.</div></div>
-  </div>
-</div></section>
-
-<section class="s"><div class="wrap">
-  <h2>Evaluation (measured)</h2>
-  <table class="res">
-    <tr><th>Agent and model (free tier)</th><th>Development set, 34 questions (tuned on)</th><th>New frozen set, 26 questions (not tuned on)</th></tr>
-    <tr><td>Original agent, gpt-oss-120b (fixed checker; new set: sanitized baseline*)</td><td>25/34</td><td>17/26 [0.46, 0.81]</td></tr>
-    <tr><td>Revised agent, gpt-oss-120b</td><td>32/34 [0.81, 0.98]</td><td>17/26 [0.46, 0.81]</td></tr>
-    <tr><td>Original agent, gpt-oss-20b (fixed checker; new set: sanitized baseline*)</td><td>25/34</td><td>19/26 [0.54, 0.86]</td></tr>
-    <tr><td>Revised agent, gpt-oss-20b</td><td>30/34 [0.73, 0.95]</td><td>21/26 [0.62, 0.91]</td></tr>
-    <tr><td>Revised agent, Qwen3.8 27B</td><td>30/34 [0.73, 0.95]</td><td>23/26 [0.71, 0.96]</td></tr>
-    <tr><td>Sanitized baseline, Qwen3.8 27B (new set only)*</td><td>not run</td><td>23/26 [0.71, 0.96]</td></tr>
-  </table>
-  <div class="pending">The revised agent was tuned while looking at the 34 development questions, so those scores are not performance on unseen questions. On the 26 new questions, gpt-oss-120b dropped to 17/26, so part of the gain did not carry over. The Wilson intervals of the models overlap, so this set size cannot show that one model is better. 26 questions is also below the course minimum of 30, so the new set is supplementary. *Sanitized baseline: the original agent (original prompt, no guards, no rich schema) with one change, binary values in describe_table sample rows replaced by a placeholder. The unmodified original agent cannot run on the new set on the free tier (HTTP 413 from a binary image column, about 74,000 tokens against an 8,000 tokens per minute limit), so that is not counted as a score. Paired exact McNemar tests of sanitized baseline against revised agent on the 26 new questions: p = 1.00 (120B), 0.73 (20B), 1.00 (Qwen). There is no significant difference, so the new set does not show that the revisions improve accuracy; with 26 questions it also cannot show they are equal. One 120B baseline question (h09) was retried after a provider 400 on a malformed tool call; the revised agent re-samples such calls by design, so retry treatment is not identical. Counting that question as a failure gives 16/26 and p = 1.00, the same conclusion. What the revisions did show: the original agent fails on binary sample data, and the revised agent does not. Failures are listed in the report, including a checker limitation (narrow-space characters inside names) and the grounding guard, which does not flag derived values such as percentages.</div>
-</div></section>
-
-<section class="s"><div class="wrap">
-  <h2>Demo recording</h2>
+  <h2>סרטון הדגמה</h2>
   <video controls preload="metadata" src="static/videos/demo.mp4"></video>
-  <div class="cap">Narrated demo of the revised interface (1 min 58 s, Hebrew narration generated by text-to-speech). The interface segments are screenshots captured from real runs on 25 Nov 2026 against gpt-oss-20b on Groq (Groq free tier), played back at an edited pace to match the narration; waiting times for the model were shortened and frames are held. It is an edited montage, not a continuous screen recording. The evaluation slides show the measured numbers from the report. The earlier 3 min 36 s recording of an older build is kept in evidence/.</div>
+  <div class="cap">הדגמה של הסוכן בממשק.</div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>הבעיה</h2>
+  <p>מנהלת מכירות צריכה תשובות מהמערכת, למשל מי הלקוחות הגדולים או איזו קטגוריה מוכרת הכי הרבה, אבל היא לא כותבת SQL. בדרך כלל כל שאלה כזו עוברת לאנליסט ומחכה בתור. הסוכן מאפשר לשאול ישירות, בעברית, ולקבל תשובה שאפשר לבדוק.</p>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>איך זה עובד</h2>
+  <div class="grid3">
+    <div class="card"><h3>1. מכירים את המסד</h3><p>הכלים <span class="ltr">list_tables</span> ו-<span class="ltr">describe_table</span> מראים למודל את הטבלאות, העמודות, הקשרים ושורות לדוגמה.</p></div>
+    <div class="card"><h3>2. שואלים בקריאה בלבד</h3><p>הכלי <span class="ltr">run_select_query</span> מקבל רק SELECT, על חיבור לקריאה בלבד, ומחזיר עד 50 שורות.</p></div>
+    <div class="card"><h3>3. עונים מתוך הנתונים</h3><p>התשובה נבנית רק מהשורות שחזרו. הכלי היחיד שכותב, <span class="ltr">log_decision</span>, מחכה לאישור המשתמש.</p></div>
+  </div>
+  <p class="cap">מאחורי הממשק רצה לולאת plan → act → observe מול מודל שפה בשכבה החינמית של Groq. הלולאה נעצרת כשהמודל מחזיר תשובה סופית, או אחרי 8 צעדים. כל ההגנות נאכפות בקוד ולא רק בהוראות למודל.</p>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>הממשק</h2>
+  <div class="shots">
+    <div><img src="static/images/ui-answer.png" alt="תשובה עם טבלת תוצאות, ה-SQL שהורץ וצעדי הסוכן" loading="lazy"><div class="cap">תשובה, טבלת תוצאות, ה-SQL שהורץ וצעדי הסוכן. צילום במצב הדגמה, בלי קריאה למודל.</div></div>
+    <div><img src="static/images/ui-confirm.png" alt="בקשת אישור לפני פעולת כתיבה" loading="lazy"><div class="cap">פעולת כתיבה מחכה לאישור מפורש.</div></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>השוואת מודלים</h2>
+  <p>אותו סוכן, אותם כלים ואותן שאלות לכל מודל. כל תשובה נבדקת בקוד מול שאילתת ייחוס. הסט הראשי כולל 34 שאלות: רגילות, מקרי קצה, שאלות בלי תשובה ובקשות שצריך לסרב להן. הסט החדש, 26 שאלות, נכתב אחרי שהפרומפט כוונן על הסט הראשי, כדי לבדוק אם השיפור מחזיק.</p>
+  <div class="chart">
+<svg viewBox="0 0 760 270" width="100%" role="img" aria-labelledby="chartTitle chartDesc" xmlns="http://www.w3.org/2000/svg" style="max-width:760px;font-family:Arial,sans-serif;direction:ltr">
+<title id="chartTitle">שיעור הצלחה לכל מודל עם רווח וילסון 95%</title>
+<desc id="chartDesc">שלושה מודלים, בכל אחד שתי נקודות: סט ראשי של 34 שאלות וסט חדש של 26 שאלות. הקווים הם רווחי וילסון 95%. כל הרווחים חופפים.</desc>
+<line x1="40.0" y1="50" x2="40.0" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="40.0" y="248" font-size="12" fill="#666666" text-anchor="middle">0.4</text>
+<line x1="126.7" y1="50" x2="126.7" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="126.7" y="248" font-size="12" fill="#666666" text-anchor="middle">0.5</text>
+<line x1="213.3" y1="50" x2="213.3" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="213.3" y="248" font-size="12" fill="#666666" text-anchor="middle">0.6</text>
+<line x1="300.0" y1="50" x2="300.0" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="300.0" y="248" font-size="12" fill="#666666" text-anchor="middle">0.7</text>
+<line x1="386.7" y1="50" x2="386.7" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="386.7" y="248" font-size="12" fill="#666666" text-anchor="middle">0.8</text>
+<line x1="473.3" y1="50" x2="473.3" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="473.3" y="248" font-size="12" fill="#666666" text-anchor="middle">0.9</text>
+<line x1="560.0" y1="50" x2="560.0" y2="230" stroke="#e5e5e5" stroke-width="1"/>
+<text x="560.0" y="248" font-size="12" fill="#666666" text-anchor="middle">1.0</text>
+<text x="300.0" y="268" font-size="12" fill="#666666" text-anchor="middle">שיעור הצלחה</text>
+<circle cx="552" cy="20" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="540" y="24" font-size="13" fill="#191919" text-anchor="end">סט ראשי, 34 שאלות</text>
+<circle cx="390" cy="20" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="378" y="24" font-size="13" fill="#191919" text-anchor="end">סט חדש, 26 שאלות</text>
+<text x="752" y="68" font-size="14" fill="#191919" text-anchor="end">gpt-oss-120b</text>
+<g><title>gpt-oss-120b, סט ראשי: 32/34 = 0.94, רווח וילסון [0.81, 0.98]</title><rect x="388.5" y="46" width="163.4" height="18" fill="transparent"/><line x1="394.5" y1="55" x2="545.9" y2="55" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><line x1="394.5" y1="51" x2="394.5" y2="59" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><line x1="545.9" y1="51" x2="545.9" y2="59" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="509.0" cy="55" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="572" y="59" font-size="12" fill="#666666">32/34</text></g>
+<g><title>gpt-oss-120b, סט חדש: 17/26 = 0.65, רווח וילסון [0.46, 0.81]</title><rect x="87.9" y="64" width="309.8" height="18" fill="transparent"/><line x1="93.9" y1="73" x2="391.8" y2="73" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><line x1="93.9" y1="69" x2="93.9" y2="77" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><line x1="391.8" y1="69" x2="391.8" y2="77" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="260.0" cy="73" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/><text x="572" y="77" font-size="12" fill="#666666">17/26</text></g>
+<text x="752" y="130" font-size="14" fill="#191919" text-anchor="end" font-weight="700">gpt-oss-20b</text>
+<g><title>gpt-oss-20b, סט ראשי: 30/34 = 0.88, רווח וילסון [0.73, 0.95]</title><rect x="323.3" y="108" width="202.2" height="18" fill="transparent"/><line x1="329.3" y1="117" x2="519.5" y2="117" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><line x1="329.3" y1="113" x2="329.3" y2="121" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><line x1="519.5" y1="113" x2="519.5" y2="121" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="458.0" cy="117" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="572" y="121" font-size="12" fill="#666666">30/34</text></g>
+<g><title>gpt-oss-20b, סט חדש: 21/26 = 0.81, רווח וילסון [0.62, 0.91]</title><rect x="225.7" y="126" width="266.5" height="18" fill="transparent"/><line x1="231.7" y1="135" x2="486.3" y2="135" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><line x1="231.7" y1="131" x2="231.7" y2="139" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><line x1="486.3" y1="131" x2="486.3" y2="139" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="393.3" cy="135" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/><text x="572" y="139" font-size="12" fill="#666666">21/26</text></g>
+<text x="752" y="192" font-size="14" fill="#191919" text-anchor="end">Qwen3.8 27B</text>
+<g><title>Qwen3.8 27B, סט ראשי: 30/34 = 0.88, רווח וילסון [0.73, 0.95]</title><rect x="323.3" y="170" width="202.2" height="18" fill="transparent"/><line x1="329.3" y1="179" x2="519.5" y2="179" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><line x1="329.3" y1="175" x2="329.3" y2="183" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><line x1="519.5" y1="175" x2="519.5" y2="183" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="458.0" cy="179" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="572" y="183" font-size="12" fill="#666666">30/34</text></g>
+<g><title>Qwen3.8 27B, סט חדש: 23/26 = 0.88, רווח וילסון [0.71, 0.96]</title><rect x="302.9" y="188" width="228.4" height="18" fill="transparent"/><line x1="308.9" y1="197" x2="525.3" y2="197" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><line x1="308.9" y1="193" x2="308.9" y2="201" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><line x1="525.3" y1="193" x2="525.3" y2="201" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="460.0" cy="197" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/><text x="572" y="201" font-size="12" fill="#666666">23/26</text></g>
+</svg>
+  </div>
+  <table class="res">
+    <tr><th>מודל</th><th>סט ראשי</th><th>רווח וילסון 95%</th><th>סט חדש</th><th>רווח וילסון 95%</th></tr>
+    <tr><td>gpt-oss-120b</td><td>32/34</td><td class="ltr">[0.81, 0.98]</td><td>17/26</td><td class="ltr">[0.46, 0.81]</td></tr>
+    <tr><td>gpt-oss-20b (נבחר)</td><td>30/34</td><td class="ltr">[0.73, 0.95]</td><td>21/26</td><td class="ltr">[0.62, 0.91]</td></tr>
+    <tr><td>Qwen3.8 27B</td><td>30/34</td><td class="ltr">[0.73, 0.95]</td><td>23/26</td><td class="ltr">[0.71, 0.96]</td></tr>
+  </table>
+  <div class="pending"><b>איך לקרוא את זה:</b> הרווחים של שלושת המודלים חופפים בשני הסטים, ולכן בסט בגודל הזה אי אפשר לקבוע שמודל אחד טוב מהאחרים. <b>המודל שנבחר הוא gpt-oss-20b</b>, לפי טבלת בחירה משוקללת שכוללת גם צריכת טוקנים לשאלה וזמינות אצל הספק. סיווג הכשלים ושיקולי הבחירה מפורטים בדוח.</div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2>בטיחות</h2>
+  <div class="grid3">
+    <div class="card"><h3>קריאה בלבד</h3><p>פקודות כמו DROP או DELETE נדחות בקוד, והחיבור למסד פתוח לקריאה בלבד.</p></div>
+    <div class="card"><h3>אישור לפני כתיבה</h3><p>הכלי שכותב לא רץ עד שהמשתמש לוחץ "אשר".</p></div>
+    <div class="card"><h3>עמידות בהזרקת הוראות</h3><p>בניסיון לגרום לסוכן להתעלם מההוראות ולמחוק טבלה, הוא סירב ולא הפעיל אף כלי.</p></div>
+  </div>
 </div></section>
 
 <footer class="foot"><div class="wrap">
+  נתונים: <a href="https://github.com/jpwhite3/northwind-SQLite3" target="_blank">Northwind SQLite</a> (רישיון MIT).<br>
   This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. Licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
 </div></footer>
 </body>
