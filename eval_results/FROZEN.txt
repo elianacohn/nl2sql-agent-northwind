@@ -9,3 +9,7 @@ bb3dcd4ee74dcaa1b18a70e554a1c455f0c2e9a8b8b8abfda0b456c2e1163285  src/prompts.py
 
 26.11 addendum (new label baseline-sanitized): src/tools/sql_tools.py gained an opt-in parameter sanitize_binary (default False). Default behavior of all earlier runs is unchanged; the hash above is for the original file. New sha256 of the file now:
 c772e959637fd4f401ac878bbeccbe8221df59d12e6185d424fb2bf4568cb162  src/tools/sql_tools.py
+
+21.12 addendum: src/agent.py changed after the final evaluations. The evaluations were NOT re-run; the reported scores belong to the frozen version above.
+- PR #4 (Hebrew-only guard): checked against all 180 stored final answers. One would have triggered it: q34 of qwen38-27b-groq in v2_final, an English refusal that was scored as correct.
+- Follow-up context: active only when the conversation has history. The evaluation starts a new conversation for every question, so it sends the same prompt as before.
