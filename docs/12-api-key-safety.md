@@ -10,7 +10,7 @@
 5. לא מכניסים את המפתח לקוד, לדוח, למצגת או ל-ZIP (חבילה זו נבנתה בלי .env).
 
 ## בפריסה (כל פלטפורמת אירוח)
-1. מגדירים את `LLM_API_KEY` כמשתנה סביבה סודי (Environment variable / Secret) בהגדרות השירות בפלטפורמה, לא בקוד ולא בריפו. ב-Render: Environment, Add Environment Variable. ב-Hugging Face: Settings, New secret (Secret ולא Variable). הערה: Space מסוג Gradio ב-Hugging Face דורש היום מנוי (נבדק 25.11.2026), ראו docs/06.
+1. מגדירים את `LLM_API_KEY` כמשתנה סביבה סודי (Environment variable / Secret) בהגדרות השירות בפלטפורמה, לא בקוד ולא בריפו. ב-Render: Environment, Add Environment Variable. ב-Hugging Face: Settings, New secret (Secret ולא Variable). הערה: Space מסוג Gradio ב-Hugging Face דורש היום מנוי (נבדק 25.11.2026).
 2. לא מעלים `.env` ולא `eval_results/`. את המסד טוענים בהפעלה (`python data/download.py`).
 3. אם הדמו ציבורי, כל מי שיש לו הקישור יכול להפעיל את הסוכן על המכסה החינמית שלכן. מומלץ מגבלת שאלות למבקר ומגבלה כוללת יומית באפליקציה, ושימוש רק במפתח חינמי בלי כרטיס אשראי, כך שהמקסימום שיקרה הוא שהמכסה נגמרת.
 
