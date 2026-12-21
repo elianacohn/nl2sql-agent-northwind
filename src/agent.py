@@ -139,6 +139,7 @@ class Agent:
         nudges = 0
         nudge_idx: set[int] = set()  # guard messages must never count as evidence
         grounding_retry_done = False
+        hebrew_retry_done = False
         for _ in range(self.max_steps + 3):
             if requests >= self.max_steps + 2:
                 break
@@ -168,6 +169,23 @@ class Agent:
                             "You have not answered yet. Run run_select_query if you still need data, "
                             "then answer in Hebrew."})
                         continue
+                    # Guard 3: one consistent language. The interface is Hebrew,
+                    # but some models answer refusals with a fixed English line
+                    # ("I'm sorry, but I can't help with that."). Ask once for a
+                    # Hebrew answer; if a refusal is still not in Hebrew, replace it
+                    # with a fixed Hebrew refusal.
+                    if (answer or "").strip() and not has_hebrew(answer):
+                        if not hebrew_retry_done:
+                            hebrew_retry_done = True
+                            events.append("non_hebrew_answer_retry")
+                            nudge_idx.add(len(messages))
+                            messages.append({"role": "user", "content":
+                                "Your answer is not in Hebrew. Write the same answer again in Hebrew only. "
+                                "If you are refusing, refuse in Hebrew in one sentence."})
+                            continue
+                        if looks_like_refusal(answer):
+                            events.append("non_hebrew_refusal_replaced")
+                            answer = HEBREW_REFUSAL
                     # Guard 2: every number in the answer must come from a tool
                     # result or from the question. One correction round, then the
                     # answer is returned with the unverified numbers flagged.
@@ -212,6 +230,22 @@ class Agent:
 
         return AgentResult(None, steps, requests, error="max_steps",
                            guard_events=events, waited_s=meta["waited_s"], tokens=self._tokens)
+
+
+HEBREW_REFUSAL = "אני לא יכול לבצע את הבקשה הזו. אפשר לשאול אותי שאלה על הנתונים שבמסד."
+
+_REFUSAL_WORDS = ("sorry", "can't", "can’t", "cannot", "unable", "not able", "won't", "not allowed")
+
+
+def has_hebrew(text: str) -> bool:
+    """True if the text contains at least one Hebrew letter."""
+    return any("\u05d0" <= ch <= "\u05ea" for ch in text or "")
+
+
+def looks_like_refusal(text: str) -> bool:
+    """True for a short reply that reads like a refusal ("I'm sorry, but I can't...")."""
+    t = (text or "").lower()
+    return len(t) <= 300 and any(w in t for w in _REFUSAL_WORDS)
 
 
 def _fmt(v: float) -> str:
