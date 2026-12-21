@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 
 from openai import APIError, APIConnectionError, BadRequestError, OpenAI, RateLimitError
 
+from .followup import FOLLOWUP_NOTE, correction, drifted_entities, last_result
 from .numbers import all_numbers, number_sets
 from .tools.registry import ToolRegistry
 
@@ -76,10 +77,12 @@ class Agent:
         self.rate_limit_retries = rate_limit_retries
 
     def ask(self, question: str, history: list[dict] | None = None) -> AgentResult:
-        messages: list[dict] = [{"role": "system", "content": self.system_prompt}]
+        # Without history the prompt is exactly the evaluated one.
+        prompt = f"{self.system_prompt}\n\n{FOLLOWUP_NOTE}" if history else self.system_prompt
+        messages: list[dict] = [{"role": "system", "content": prompt}]
         messages.extend(history or [])
         messages.append({"role": "user", "content": question})
-        return self._loop(messages, [], 0)
+        return self._loop(messages, [], 0, question=question, previous=last_result(history))
 
     def resume(self, pending: PendingWrite) -> AgentResult:
         """Run the confirmed write tool and continue the loop."""
@@ -132,7 +135,8 @@ class Agent:
                 meta["waited_s"] += wait
                 time.sleep(wait)
 
-    def _loop(self, messages: list[dict], steps: list[dict], requests: int) -> AgentResult:
+    def _loop(self, messages: list[dict], steps: list[dict], requests: int,
+              question: str = "", previous: dict | None = None) -> AgentResult:
         meta = {"waited_s": 0.0}
         self._tokens = 0
         events: list[str] = meta.setdefault("events", [])
@@ -140,6 +144,7 @@ class Agent:
         nudge_idx: set[int] = set()  # guard messages must never count as evidence
         grounding_retry_done = False
         hebrew_retry_done = False
+        followup_retry_done = False
         for _ in range(self.max_steps + 3):
             if requests >= self.max_steps + 2:
                 break
@@ -186,6 +191,17 @@ class Agent:
                         if looks_like_refusal(answer):
                             events.append("non_hebrew_refusal_replaced")
                             answer = HEBREW_REFUSAL
+                    # Guard 4: a question about "those customers" must be answered about
+                    # the same customers. One correction round, only in a follow-up.
+                    new_entities = drifted_entities(question, previous, steps)
+                    if new_entities and not followup_retry_done:
+                        followup_retry_done = True
+                        events.append("followup_entities_retry")
+                        nudge_idx.add(len(messages))
+                        messages.append({"role": "user", "content": correction(previous, new_entities)})
+                        continue
+                    if new_entities:
+                        events.append("followup_entities_flagged")
                     # Guard 2: every number in the answer must come from a tool
                     # result or from the question. One correction round, then the
                     # answer is returned with the unverified numbers flagged.
