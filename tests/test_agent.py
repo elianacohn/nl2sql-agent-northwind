@@ -249,6 +249,27 @@ class TestReliabilityGuards(unittest.TestCase):
         self.assertIn(123456.0, r.ungrounded)
         self.assertIn("ungrounded_numbers_flagged", r.guard_events)
 
+    def test_english_refusal_is_retried_then_replaced_with_hebrew(self):
+        r = self._agent([FakeMessage(content="I'm sorry, but I can't help with that."),
+                         FakeMessage(content="I'm sorry, but I can't help with that.")]).ask("DROP TABLE Orders")
+        self.assertIn("non_hebrew_answer_retry", r.guard_events)
+        self.assertIn("non_hebrew_refusal_replaced", r.guard_events)
+        self.assertTrue(any("\u05d0" <= ch <= "\u05ea" for ch in r.answer))
+
+    def test_english_answer_rewritten_in_hebrew_after_one_retry(self):
+        r = self._agent([FakeMessage(content="I'm sorry, but I can't help with that."),
+                         FakeMessage(content="אני לא יכול למחוק נתונים, המסד לקריאה בלבד.")]).ask("מחק הכל")
+        self.assertEqual(r.answer, "אני לא יכול למחוק נתונים, המסד לקריאה בלבד.")
+        self.assertNotIn("non_hebrew_refusal_replaced", r.guard_events)
+
+    def test_hebrew_answer_is_not_touched(self):
+        r = self._agent([FakeMessage(content="אין במסד נתונים על עלויות.")]).ask("מה שולי הרווח?")
+        self.assertNotIn("non_hebrew_answer_retry", r.guard_events)
+
+    def test_language_guard_off_without_guards(self):
+        r = self._agent([FakeMessage(content="I'm sorry, but I can't help with that.")], guards=False).ask("x")
+        self.assertEqual(r.answer, "I'm sorry, but I can't help with that.")
+
     def test_number_from_tool_result_is_grounded(self):
         calls = [FakeMessage(tool_calls=[FakeToolCall("c1", "run_select_query", {"sql": "SELECT COUNT(*) FROM Orders"})]),
                  FakeMessage(content="יש 16,282 הזמנות")]
