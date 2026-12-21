@@ -61,7 +61,9 @@ def _response(message: _Message):
 
 class _Completions:
     def create(self, model, messages, tools=None, tool_choice=None, **kw):
-        tool_results = [m for m in messages if m.get("role") == "tool"]
+        # Only results of the current question count, not results replayed from history.
+        last_user_at = max((i for i, m in enumerate(messages) if m.get("role") == "user"), default=0)
+        tool_results = [m for m in messages[last_user_at:] if m.get("role") == "tool"]
 
         if tool_results:
             payload = json.loads(tool_results[-1]["content"])
