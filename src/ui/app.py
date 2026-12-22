@@ -85,6 +85,24 @@ def display_rows(rows: list) -> list:
     return out
 
 
+HEBREW_HEADERS = {
+    "customerid": "מזהה לקוח", "companyname": "שם החברה", "contactname": "איש קשר",
+    "country": "מדינה", "city": "עיר", "revenue": "הכנסות", "totalrevenue": "הכנסות",
+    "orders": "הזמנות", "ordercount": "הזמנות", "numorders": "הזמנות", "orderid": "מספר הזמנה",
+    "orderdate": "תאריך הזמנה", "productid": "מזהה מוצר", "productname": "שם המוצר",
+    "categoryname": "קטגוריה", "unitprice": "מחיר ליחידה", "quantity": "כמות",
+    "totalquantity": "כמות", "unitsinstock": "יחידות במלאי", "employeeid": "מזהה עובד",
+    "firstname": "שם פרטי", "lastname": "שם משפחה", "shipperid": "מזהה משלח",
+    "supplierid": "מזהה ספק", "year": "שנה", "month": "חודש",
+}
+
+
+def display_headers(columns: list) -> list:
+    """Display-only Hebrew column titles for common Northwind columns.
+    Unknown names stay as they are; the CSV keeps the original names."""
+    return [HEBREW_HEADERS.get(str(c).replace("_", "").replace(" ", "").lower(), c) for c in columns]
+
+
 def write_csv(columns: list, rows: list) -> str | None:
     if not columns:
         return None
@@ -152,7 +170,7 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
         return (
             history,
             steps_log,
-            gr.update(value=display_rows(rows), headers=columns, visible=True) if columns else gr.update(value=None, visible=False),
+            gr.update(value=display_rows(rows), headers=display_headers(columns), visible=True) if columns else gr.update(value=None, visible=False),
             f"```sql\n{sql}\n```" if sql else "_לא הורצה שאילתה._",
             gr.update(value=csv_path, visible=bool(csv_path)),
             render_steps(steps_log),
@@ -179,7 +197,7 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
                "_לא הורצה שאילתה._",
                gr.update(value=None, visible=False),
                "_עוד לא הופעלו כלים._",
-               "הסוכן עובד...", gr.update(interactive=False), gr.update(visible=False), None)
+               "הסוכן עובד...", gr.update(value="", interactive=False), gr.update(visible=False), None)
 
         agent = make_agent(model_label)
         api_history = [{"role": m["role"], "content": plain_text(m["content"])} for m in history[:-1]
