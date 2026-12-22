@@ -20,11 +20,13 @@ import gradio as gr
 
 from ..agent import Agent, PendingWrite
 from ..config import Settings
+from ..followup import history_messages, make_turn
 import os
 
 from ..mock import MockClient
 from ..prompts import SYSTEM_PROMPT
 from ..tools.sql_tools import make_registry
+from .display import hebrew_headers, without_repeated_table
 from .limits import DemoLimits
 
 EXAMPLES = [
@@ -152,14 +154,22 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
         return (
             history,
             steps_log,
-            gr.update(value=display_rows(rows), headers=columns, visible=True) if columns else gr.update(value=None, visible=False),
+            gr.update(value=display_rows(rows), headers=hebrew_headers(columns), visible=True) if columns else gr.update(value=None, visible=False),
             f"```sql\n{sql}\n```" if sql else "_לא הורצה שאילתה._",
             gr.update(value=csv_path, visible=bool(csv_path)),
             render_steps(steps_log),
         )
 
-    def respond(question, history, steps_log, model_label, request: gr.Request = None):
-        history = history or []
+    def respond(question, history, turns, model_label, request: gr.Request = None):
+        # `history` is what the chat shows. `turns` is what the model gets: each earlier
+        # question with its answer, its query and its rows (see src/followup.py).
+        history = list(history or [])
+        turns = list(turns or [])
+        if not (question or "").strip():
+            yield (history, [], gr.update(value=None, visible=False), "_לא הורצה שאילתה._",
+                   gr.update(value=None, visible=False), "_עוד לא הופעלו כלים._",
+                   "כתבו שאלה או בחרו אחת מהדוגמאות.", gr.update(interactive=True), gr.update(visible=False), None, turns)
+            return
         history.append({"role": "user", "content": question})
         client = ""
         if request is not None:
@@ -170,7 +180,7 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
             history.append({"role": "assistant", "content": refusal})
             yield (history, [], gr.update(value=None, visible=False), "_לא הורצה שאילתה._",
                    gr.update(value=None, visible=False), "_עוד לא הופעלו כלים._",
-                   "", gr.update(interactive=True), gr.update(visible=False), None)
+                   "", gr.update(value=question, interactive=True), gr.update(visible=False), None, turns)
             return
         # Clear results/SQL/CSV/steps immediately: nothing from a previous
         # question may stay visible under a new (or failed) answer.
@@ -179,18 +189,16 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
                "_לא הורצה שאילתה._",
                gr.update(value=None, visible=False),
                "_עוד לא הופעלו כלים._",
-               "הסוכן עובד...", gr.update(interactive=False), gr.update(visible=False), None)
+               "הסוכן עובד...", gr.update(value="", interactive=False), gr.update(visible=False), None, turns)
 
         agent = make_agent(model_label)
-        api_history = [{"role": m["role"], "content": plain_text(m["content"])} for m in history[:-1]
-                       if m.get("role") in ("user", "assistant") and plain_text(m["content"])]
         try:
-            result = agent.ask(question, history=api_history)
+            result = agent.ask(question, history=history_messages(turns))
         except Exception as exc:  # noqa: BLE001  never show a raw Gradio "Error" box
             history.append({"role": "assistant", "content": explain_error(f"{type(exc).__name__}: {exc}")})
             yield (history, [], gr.update(value=None, visible=False), "_לא הורצה שאילתה._",
                    gr.update(value=None, visible=False), "_עוד לא הופעלו כלים._",
-                   "", gr.update(interactive=True), gr.update(visible=False), None)
+                   "", gr.update(value=question, interactive=True), gr.update(visible=False), None, turns)
             return
         # Steps are tracked per question, so a failed answer can never be
         # paired with an earlier question's table or SQL.
@@ -199,8 +207,9 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
         if result.pending:
             p = result.pending
             history.append({"role": "assistant", "content": describe_pending(p)})
+            turns.append(make_turn(question, "ממתין לאישור המשתמש לפעולת הכתיבה.", steps_log))
             yield (*finish(history, steps_log, result), "", gr.update(interactive=True),
-                   gr.update(visible=True), p)
+                   gr.update(visible=True), p, turns)
             return
 
         if result.error in ERROR_MESSAGES:
@@ -209,32 +218,46 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
             answer = explain_error(result.error)
         else:
             answer = result.answer or "(אין תשובה)"
+            turns.append(make_turn(question, answer, steps_log))
+            answer = without_repeated_table(answer, len(extract_last_table(steps_log)[1]))
+            if "followup_entities_flagged" in result.guard_events:
+                answer += "\n\n> ⚠️ שימו לב: ייתכן שהתשובה אינה על אותם פריטים מהשאלה הקודמת. בדקו את ה-SQL שהורץ."
             if result.ungrounded:
                 nums = ", ".join(f"{v:g}" for v in result.ungrounded[:5])
                 answer += (f"\n\n> ⚠️ שימו לב: המספרים הבאים בתשובה לא נמצאו בתוצאות השאילתות ולכן אינם מאומתים: {nums}")
         history.append({"role": "assistant", "content": answer})
-        yield (*finish(history, steps_log, result), "", gr.update(interactive=True),
-               gr.update(visible=False), None)
+        # After an error the question goes back to the box, so it can be sent again.
+        box = gr.update(value=question, interactive=True) if result.error else gr.update(interactive=True)
+        yield (*finish(history, steps_log, result), "", box, gr.update(visible=False), None, turns)
 
-    def confirm_write(history, steps_log, model_label, pending: PendingWrite | None):
+    def close_turn(turns, answer):
+        """Replace the "waiting for approval" text of the last turn with what happened."""
+        turns = list(turns or [])
+        if turns:
+            turns[-1] = {**turns[-1], "answer": answer}
+        return turns
+
+    def confirm_write(history, steps_log, turns, model_label, pending: PendingWrite | None):
         if not pending:
-            yield (*finish(history, steps_log, None), "", gr.update(), gr.update(visible=False), None)
+            yield (*finish(history, steps_log, None), "", gr.update(), gr.update(visible=False), None, turns)
             return
         agent = make_agent(model_label)
         try:
             result = agent.resume(pending)
         except Exception as exc:  # noqa: BLE001
             history.append({"role": "assistant", "content": explain_error(f"{type(exc).__name__}: {exc}")})
-            yield (*finish(history, steps_log, None), "", gr.update(), gr.update(visible=False), None)
+            yield (*finish(history, steps_log, None), "", gr.update(), gr.update(visible=False), None, turns)
             return
         steps_log = (steps_log or []) + result.steps
         answer = result.answer if not result.error else ERROR_MESSAGES.get(result.error) or explain_error(result.error)
         history.append({"role": "assistant", "content": answer or "(אין תשובה)"})
-        yield (*finish(history, steps_log, result), "", gr.update(), gr.update(visible=False), None)
+        turns = close_turn(turns, answer or "(אין תשובה)")
+        yield (*finish(history, steps_log, result), "", gr.update(), gr.update(visible=False), None, turns)
 
-    def cancel_write(history):
-        history.append({"role": "assistant", "content": "פעולת הכתיבה בוטלה. לא בוצע שום שינוי."})
-        return history, gr.update(visible=False), None
+    def cancel_write(history, turns):
+        text = "פעולת הכתיבה בוטלה. לא בוצע שום שינוי."
+        history = list(history or []) + [{"role": "assistant", "content": text}]
+        return history, gr.update(visible=False), None, close_turn(turns, text)
 
     with gr.Blocks(title="סוכן ניתוח נתוני מכירות", **_blocks_kwargs()) as app:
         gr.HTML(
@@ -283,22 +306,26 @@ def build_app(settings: Settings, db_path: str) -> gr.Blocks:
         steps_state = gr.State([])
         history_state = gr.State([])
         pending_state = gr.State(None)
+        turns_state = gr.State([])
 
         outputs = [chatbot, steps_state, results_table, sql_view, csv_btn, steps_view,
-                   status, question, confirm_row, pending_state]
+                   status, question, confirm_row, pending_state, turns_state]
 
-        question.submit(respond, [question, history_state, steps_state, model_picker], outputs).then(
+        question.submit(respond, [question, history_state, turns_state, model_picker], outputs).then(
             lambda h: h, chatbot, history_state)
         for btn in example_buttons:
             btn.click(lambda ex=btn.value: ex, None, question)
 
-        confirm_btn.click(confirm_write, [history_state, steps_state, model_picker, pending_state], outputs)
-        cancel_btn.click(cancel_write, [history_state], [chatbot, confirm_row, pending_state])
+        confirm_btn.click(confirm_write, [history_state, steps_state, turns_state, model_picker, pending_state],
+                          outputs).then(lambda h: h, chatbot, history_state)
+        cancel_btn.click(cancel_write, [history_state, turns_state],
+                         [chatbot, confirm_row, pending_state, turns_state]).then(
+            lambda h: h, chatbot, history_state)
 
         new_chat.click(lambda: ([], [], gr.update(value=None, visible=False), "_לא הורצה שאילתה._", gr.update(visible=False),
-                                "_עוד לא הופעלו כלים._", "", gr.update(visible=False), None),
+                                "_עוד לא הופעלו כלים._", "", gr.update(visible=False), None, [], []),
                        None, [chatbot, steps_state, results_table, sql_view, csv_btn, steps_view,
-                              status, confirm_row, pending_state])
+                              status, confirm_row, pending_state, history_state, turns_state])
 
     return app
 
