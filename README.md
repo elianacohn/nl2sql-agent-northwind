@@ -63,7 +63,7 @@
 
 ```bash
 pip install -r requirements.txt
-python data/download.py          # מוריד את מסד Northwind
+python data/download.py          # המסד כבר ב-data/; מוריד אותו רק אם הוא חסר
 cp .env.example .env             # ממלאים בקובץ .env מפתח חינמי (למשל מ-Groq)
 python -m src.ui.app
 ```

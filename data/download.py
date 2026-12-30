@@ -1,6 +1,6 @@
 """Download the Northwind SQLite database (MIT license, jpwhite3/northwind-SQLite3).
 
-The .db file is NOT committed to git (see .gitignore); run this once.
+The .db file is committed in data/. This script downloads it again only if it is missing.
 """
 from __future__ import annotations
 
