@@ -12,7 +12,7 @@ cd vibe-agent
 python -m venv .venv
 source .venv/bin/activate        # ב-Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python data/download.py          # מוריד את מסד Northwind לתיקיית data/
+python data/download.py          # המסד כבר ב-data/; מוריד אותו רק אם הוא חסר
 cp .env.example .env             # ואז עורכים את .env
 ```
 
